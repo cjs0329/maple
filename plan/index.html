@@ -21,7 +21,7 @@
   }
   * { box-sizing: border-box; }
   html { background: var(--paper); }
-  body { margin: 0; color: var(--ink); font: 15px/1.6 var(--sans); }
+  body { margin: 0; color: var(--ink); font: 15px/1.6 var(--sans); word-break: keep-all; overflow-wrap: break-word; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 28px 96px; }
   a { color: inherit; }
   button, input, textarea { font: inherit; color: inherit; }
@@ -29,13 +29,13 @@
   /* masthead */
   header { border-bottom: 3px solid var(--rule); padding-bottom: 18px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
   h1 { font: 900 56px/1 var(--serif); letter-spacing: -0.02em; margin: 0; }
-  .sub { color: var(--ink-2); margin-top: 10px; max-width: 46ch; }
+  .sub { color: var(--ink-2); margin-top: 12px; max-width: 34em; }
   .meta { font: 13px/1.7 var(--sans); text-align: right; white-space: nowrap; }
   .meta b { font-weight: 500; }
   .meta input { width: 9.5em; border: 0; border-bottom: 1px solid var(--ink); background: transparent; font: 13px var(--mono); padding: 0 2px; }
 
   section { margin-top: 56px; }
-  .sec-head { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 20px; }
   .sec-num { font: 500 13px var(--mono); }
   h2 { font: 600 24px/1.2 var(--serif); margin: 0; }
   .sec-note { margin-left: auto; font-size: 13px; color: var(--ink-2); }
