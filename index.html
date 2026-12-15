@@ -2055,6 +2055,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       } catch { return defaultState(); }
     }
     let state = loadState();
+    // 체크한 항목은 목록 맨 아래로 (나머지 순서는 유지)
+    const doneLast = (items, checks) => [...items].sort((a, b) => !!checks[a.id] - !!checks[b.id]);
     const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
 
     function loadRoster() {
@@ -2468,9 +2470,14 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       const wObj = WEEKLY_ROADMAP.find(w => w.week === curW) || WEEKLY_ROADMAP[0];
       document.getElementById("homeWeekTitle").textContent = `이번 주 육성 가이드 (${wObj.week}주차 · ${wObj.range})`;
       const homeOverdue = getOverdueItems(wObj.week).filter(it => it.pri === "필수");
+      const homeOpen = sortByPri(wObj.items).filter(it => !state.weekChecks[it.id]);
+      const homeShow = homeOpen.filter(it => it.pri === "필수").slice(0, 5);
+      const homeRest = homeOpen.length - homeShow.length;
       document.getElementById("homeWeekPreview").innerHTML =
         homeOverdue.map(it => weekRow(it, "data-wkguide-home", true)).join("") +
-        sortByPri(wObj.items).filter(it => it.pri !== "선택").map(it => weekRow(it, "data-wkguide-home")).join("");
+        homeShow.map(it => weekRow(it, "data-wkguide-home")).join("") +
+        (homeRest > 0 ? `<button class="btn-ghost" data-go="weekly" style="width:100%; border-radius:0; padding:12px 18px; text-align:left; font-size:13px;">나머지 ${homeRest}개 더 보기</button>`
+          : !homeOpen.length && !homeOverdue.length ? `<div class="t-3" style="padding:14px 18px; font-size:13px;">이번 주 할 일을 다 했어요</div>` : "");
 
       const totalP = PHASE_DATA.reduce((a, p) => a + p.items.length, 0);
       const doneP = PHASE_DATA.reduce((a, p) => a + p.items.filter(i => state.checks[i.id]).length, 0);
@@ -2530,7 +2537,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
             </div>
             <div class="card">
               <div style="padding:10px 18px 0;"><div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div></div>
-              ${phase.items.map(it => {
+              ${doneLast(phase.items, state.checks).map(it => {
                 const isDone = !!state.checks[it.id];
                 return `<label class="check-row ${isDone?'done':''}"><input type="checkbox" data-check="${it.id}" ${isDone?'checked':''} /><span class="check-text">${esc(it.text)}</span><span class="check-meta">${esc(it.tag)}</span></label>`;
               }).join("")}
@@ -2547,7 +2554,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     });
 
     function renderPatchVerify() {
-      document.getElementById("patchVerifyList").innerHTML = PATCH_VERIFY_ITEMS.map(it => {
+      document.getElementById("patchVerifyList").innerHTML = doneLast(PATCH_VERIFY_ITEMS, state.patchChecks).map(it => {
         const isDone = !!state.patchChecks[it.id];
         return `<label class="check-row ${isDone?'done':''}"><input type="checkbox" data-pv="${it.id}" ${isDone?'checked':''} /><span class="check-text">${esc(it.text)}</span><span class="check-meta ${isDone?'t-ok':'t-maple'}">${isDone?'검증완료':'12/17 확인'}</span></label>`;
       }).join("");
@@ -3068,7 +3075,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     });
 
     function renderWeeklyTodos() {
-      document.getElementById("weeklyTodoList").innerHTML = WEEKLY_TODOS.map(it => {
+      document.getElementById("weeklyTodoList").innerHTML = doneLast(WEEKLY_TODOS, state.weeklyChecks).map(it => {
         const isDone = !!state.weeklyChecks[it.id];
         return `<label class="check-row ${isDone?'done':''}"><input type="checkbox" data-wk="${it.id}" ${isDone?'checked':''} /><span class="check-text">${esc(it.text)}</span><span class="check-meta">${esc(it.tag)}</span></label>`;
       }).join("");
@@ -4533,6 +4540,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       renderRoster();
       goPage(state.activePage, { keepView: true });
     }
+    state.selectedWeek = getCurrentSeasonWeek(); // 열 때마다 이번 주부터
     initAll();
   </script>
 </body>
