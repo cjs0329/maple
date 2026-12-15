@@ -12,4 +12,5 @@
 - `maple/01_showcase_2026_winter.md` — 쇼케이스 핵심 요약 및 12/17 패치노트 검증 목록
 - `maple/02_challengers_s5_plan.md` — 챌섭 시즌5 뷰티 익스프레스 우회 + 자유 전직 실행 계획 (루트 A/B)
 - `maple/03_specup_roadmap.md` — 직변 전/후 3단계 스펙업 순서 및 부위별 투자 기준표
-- `maple/04_malgeum_youtube_log.md` — `@메이플스토리맑음` 유튜브 모니터링 로그
+- `maple/04_malgeum_youtube_log.md` — `@메이플스토리맑음` 유튜브 · 메이플인벤 모니터링 로그
+- `maple/05_jimyeong_guide_log.md` — `@Ji-Myeong1214` 지명 주차별 육성 가이드 및 유튜브 모니터링 로그
