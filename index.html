@@ -2561,7 +2561,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     // PAGE 2: Weekly Guide
     const PRI_ORDER = { "필수": 0, "가성비": 1, "선택": 2 };
     const PRI_CLASS = { "필수": "must", "가성비": "value", "선택": "opt" };
-    function sortByPri(items) { return [...items].sort((a, b) => (PRI_ORDER[a.pri] ?? 3) - (PRI_ORDER[b.pri] ?? 3)); }
+    // 체크한 항목은 맨 아래로, 그 안에서는 필수 → 가성비 → 선택
+    function sortByPri(items) { return [...items].sort((a, b) => (!!state.weekChecks[a.id] - !!state.weekChecks[b.id]) || ((PRI_ORDER[a.pri] ?? 3) - (PRI_ORDER[b.pri] ?? 3))); }
     // 이전 주차의 미완료 필수·가성비 항목 (매주 반복 항목은 지난 주 것을 할 수 없으니 제외)
     function getOverdueItems(week) {
       const out = [];
