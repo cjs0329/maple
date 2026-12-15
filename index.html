@@ -19,6 +19,7 @@
       --primary: #141414;
       --primary-bg: #f0f0ef;
       --on-primary: #ffffff;
+      --accent: #2f5577;
       --maple: #141414;
       --maple-bg: #f0f0ef;
       --ok: #2f6b3a;
@@ -53,6 +54,7 @@
       --primary: #ededed;
       --primary-bg: #1f1f1f;
       --on-primary: #0c0c0c;
+      --accent: #8fb0cf;
       --maple: #ededed;
       --maple-bg: #1f1f1f;
       --ok: #8fbf8f;
@@ -727,6 +729,13 @@
 
 
     .check-row .check-text { flex: 1; min-width: 0; }
+    .t-primary { color: var(--accent); }
+    .tag.must { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+    .tag.value { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .tag.opt { color: var(--text-3); }
+    .check-row.overdue { box-shadow: inset 2px 0 0 var(--danger); }
+    .check-row.overdue .check-text { color: var(--danger); font-weight: 600; }
+    .check-meta .tag { margin-left: 6px; }
     input[type="checkbox"], input[type="range"] { accent-color: var(--text); }
     .kpi-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
     .kpi-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
@@ -943,6 +952,19 @@
           </div>
 
           <div id="weeklySubGuide">
+            <div class="section">
+              <div class="sec-head"><span class="sec-title">경험치 아이템 쓰는 시점</span><span class="sec-sub">12/15 기준 · 챌섭 적용 여부는 12/17 패치 후 확인</span></div>
+              <div class="card" style="overflow:hidden;">
+                <table>
+                  <thead><tr><th>아이템</th><th>언제 쓰나</th><th>마감 · 주의</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>상급 EXP 교환권</strong><div class="t-3" style="font-size:12px;">선물 2,000 + 서플라이 주 최대 7,200</div></td><td>모아뒀다가 <strong>Lv.264 · 269 · 274</strong>에서 몰아 쓰기. 5레벨 구간이 바뀌면 필요 경험치가 크게 늘어나요. 275 이후는 아무 때나</td><td>Lv.285부터 서플라이를 본섭으로 돌리니 그 전에 다 쓰기</td></tr>
+                    <tr><td><strong>크림슨 메카베리 농장</strong><div class="t-3" style="font-size:12px;">쇼케이스 선물</div></td><td><strong>Lv.280~284</strong>에서 전부 사용. 280 기준 1회 약 15.1% (기존 농장 9.7%, 약 +55%)</td><td class="t-danger">Lv.280 전엔 입장 불가. 285부터 효율 차이 약 +16%로 줄어요</td></tr>
+                    <tr><td><strong>4배 경험치 쿠폰</strong><div class="t-3" style="font-size:12px;">쇼케이스 선물 2개</div></td><td>사냥을 길게 몰아 하는 날 사용</td><td class="t-danger">12/30(수) 23:59 전에 수령</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px;" id="weekPickerBar"></div>
             <div id="weekDetailBox"></div>
           </div>
@@ -1950,19 +1972,19 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     ];
 
     const WEEKLY_ROADMAP = [
-      { week: 1, range: "12/17 ~ 12/23", title: "오픈 · 뷰티 이전 · 260 & 6차 돌파", goal: "Lv.260 + 6차 완료 · 제네시스 패스 시작", tip: "지명 가이드: 첫 주 무리한 메소 지출 금지. 하버 MAX·도전자 장비 + 제네 패스(루트 A) + 광산 1주차 개근.", items: [{ id: "wk1_1", text: "챌섭 신규 여캐 아델 생성 (하버 MAX + 아이템 버닝 PLUS)", tag: "필수" }, { id: "wk1_2", text: "뷰티 익스프레스로 설아델루 외형 무료 이전", tag: "뷰티" }, { id: "wk1_3", text: "쇼케이스 2차 선물(상급 EXP 2,000·농장권) 챌섭 수령", tag: "꿀팁" }, { id: "wk1_4", text: "Lv.260 & 6차 전직 완료 + 솔 야누스 1렙 개방", tag: "목표" }, { id: "wk1_5", text: "서플라이 · 광산(입장권 4장) · 루나 쁘띠 링크 연결", tag: "주간" }] },
-      { week: 2, range: "12/24 ~ 12/30", title: "Lv.270 달성 · 쇼케이스 선물 마감", goal: "Lv.270 (노말 힐데 해금) · 드메 세팅", tip: "12/30(수) 23:59 쇼케이스 선물 마감 보조·엠블렘은 직변 전까지 에픽 임시 유지.", items: [{ id: "wk2_1", text: "12/30(수) 23:59 전 쇼케이스 기념 선물 전량 수령", tag: "마감" }, { id: "wk2_2", text: "Lv.270 달성 → 노말 힐데 입장 해금", tag: "레벨" }, { id: "wk2_3", text: "이벤트 링 드메 세팅 + 아케인심볼 집중 강화", tag: "가성비" }, { id: "wk2_4", text: "주간 보스(큐브·어둠의 흔적) + 광산 2주차", tag: "주간" }] },
-      { week: 3, range: "12/31 ~ 01/06", title: "Lv.275 · 하드 보스 & HEXA 1~9렙", goal: "Lv.275 · 도전자 장비 상위 미션", tip: "주간 보스 큐브와 흔적을 꾸준히 쌓고 HEXA 1~9렙 가성비 구간 진입(직변 시 재화 환급).", items: [{ id: "wk3_1", text: "Lv.275 달성 및 도전자 장비 단계 업그레이드", tag: "장비" }, { id: "wk3_2", text: "노말/하드 스데·루윌 트라이 (티어 점수 + 흔적)", tag: "보스" }, { id: "wk3_3", text: "HEXA 코어 1~9렙 투자 + HEXA 버닝 페이백", tag: "HEXA" }, { id: "wk3_4", text: "제네시스 패스 어둠의 흔적 누적 점검", tag: "해방" }] },
-      { week: 4, range: "01/07 ~ 01/13", title: "에메랄드 3만점 · 직변 세트 확보", goal: "에메랄드(30,000점) 달성 → 직업 변경 세트", tip: "사파이어(40,000점)부터 챌섭 최종 버프 최대치 적용 직업 체험으로 최종 본캐 확정.", items: [{ id: "wk4_1", text: "에메랄드(30,000점) 달성 → 챌린저스 직업 변경 세트 확보", tag: "핵심" }, { id: "wk4_2", text: "사파이어(40,000점) 도전 (최종 버프)", tag: "티어" }, { id: "wk4_3", text: "직업 체험으로 최종 본캐(여캐 가능, 미하일 제외) 결정", tag: "직변 준비" }, { id: "wk4_4", text: "어센틱심볼 일퀘 + 주간 서플라이·광산 4주차", tag: "주간" }] },
-      { week: 5, range: "01/14 ~ 01/20", title: "뷰티 마감 · 해방 완료 여부 점검", goal: "1/20 뷰티 마감 · 완제품 해방 체크", tip: "해방 완제품이 1~2주 더 필요하면 1/21에 급하게 직변하지 말고 완제품 받은 주에 직변하세요(3/17까지 여유).", items: [{ id: "wk5_1", text: "1/20(수) 뷰티 익스프레스 적용 완료 확인", tag: "마감" }, { id: "wk5_2", text: "제네시스 완제품 해방 완료 시점 체크 (진행 중 직변 금지)", tag: "필수" }, { id: "wk5_3", text: "직변 후 구매할 교가 보조무기·장신구 매물 조사", tag: "준비" }, { id: "wk5_4", text: "유니온 챔피언 등록 시 직변 전 해제 준비", tag: "주의" }] },
-      { week: 6, range: "01/21 ~ 01/27", title: "★ 자유 전직 오픈 & 본캐 전환", goal: "해방 완료 직후 자유 전직 · 본캐 세팅 개시", tip: "해방 완제품 보유 상태에서 자유 전직 + 제네시스 체인지 스크롤 변환 → 교가 보조/엠블 본격 투자", items: [{ id: "wk6_1", text: "챌린저스 직업 변경 세트로 자유 전직 (여캐 유지, 미하일 제외)", tag: "핵심" }, { id: "wk6_2", text: "외형 유지 확인 + 제네시스 체인지 스크롤 변환", tag: "검증" }, { id: "wk6_3", text: "교가화 보조무기 완제품 구매 & 엠블렘 레전드리 투자", tag: "본캐 투자" }, { id: "wk6_4", text: "환급된 HEXA 재화로 본캐 코어 + 신규 어셈블 스킬 세팅", tag: "HEXA" }] },
-      { week: 7, range: "01/28 ~ 02/03", title: "Lv.280 돌파 & 본캐 장비 18성 교체", goal: "Lv.280 (하드 힐데 해금) · 방어구/장신구 교체", tip: "지명 기준 하드 힐데 실전 컷 약 헥환 5.0만. 본캐 주스탯 장비 18성+ 순차 교체.", items: [{ id: "wk7_1", text: "Lv.280 달성 → 하드 힐데 입장 해금", tag: "레벨" }, { id: "wk7_2", text: "본캐 주스탯 방어구·장신구 18성 이상 교체", tag: "장비" }, { id: "wk7_3", text: "시드링(리스트레인트 / 컨티뉴어스 4레벨) 확보", tag: "보스" }] },
-      { week: 8, range: "02/04 ~ 02/10", title: "하드 힐데 트라이 & Lv.285 접근", goal: "하드 힐데(컷 5.0만) 격파 · BEYOND 285", tip: "지명 검증: 헥환 5.14 레테 하드 힐데 19분컷 → 5.0만 이상 격파 가능.", items: [{ id: "wk8_1", text: "하드 힐데(Lv.280, 지명 컷 약 5.0만) 격파", tag: "시즌 보스" }, { id: "wk8_2", text: "버닝 BEYOND MAX 285 사냥 + 어센틱심볼 강화", tag: "레벨" }, { id: "wk8_3", text: "상위 주간 보스(하드 루윌·진힐라·듄켈·검마) 루틴", tag: "보스" }] },
-      { week: 9, range: "02/11 ~ 02/17", title: "Lv.285 달성 & 1차 사전 리프 판단", goal: "Lv.285 (익스 힐데 해금) · 그마 스퍼트", tip: "그랜드마스터(11만점) 목표 시 챌섭 잔류 권장 (1차 사전 리프 ~2/17).", items: [{ id: "wk9_1", text: "Lv.285 달성 (버닝 BEYOND MAX 완료)", tag: "레벨" }, { id: "wk9_2", text: "1차 사전 리프(~2/17) vs 잔류 판단", tag: "리프" }, { id: "wk9_3", text: "HEXA 마스터리·어셈블 Lv.19~20 돌파", tag: "HEXA" }] },
-      { week: 10, range: "02/18 ~ 02/24", title: "체인지 버닝 '메이린' & 그마 달성", goal: "그랜드마스터(110,000점) 달성", tip: "2/18 체인지 버닝 시즌2 '메이린' 오픈 지명 추천 현실 목표 그랜드마스터(11만점) 마무리.", items: [{ id: "wk10_1", text: "2/18 체인지 버닝 시즌2 '메이린' 참여", tag: "이벤트" }, { id: "wk10_2", text: "그랜드마스터(110,000점) 티어 달성 점검", tag: "목표" }, { id: "wk10_3", text: "주간 서플라이·광산 10주차 수령", tag: "주간" }] },
-      { week: 11, range: "02/25 ~ 03/03", title: "익스트림 힐데 도전 (컷 약 6.3만)", goal: "익스 힐데 격파 → 칠흑 장신구 상자", tip: "지명 검증: 헥환 6.5 레테 19분컷 (최소 컷 약 6.3만). 보상: 미트라/창뱃/컴언 선택 상자.", items: [{ id: "wk11_1", text: "헥환 6.3만 이상 도달 시 익스트림 힐데 도전", tag: "엔드 보스" }, { id: "wk11_2", text: "HEXA 버닝 페이백 잔여 구간 체크", tag: "HEXA" }] },
-      { week: 12, range: "03/04 ~ 03/10", title: "시즌 마무리 & 미수령 보상 점검", goal: "광산 입장권 · 코인샵 재화 전량 소진", tip: "이월된 솔 에르다 광산 입장권과 코인샵 재화를 모두 소진하세요.", items: [{ id: "wk12_1", text: "이월된 솔 에르다 광산 입장권 전량 소진", tag: "마감" }, { id: "wk12_2", text: "챌린저스 코인샵 · 겨울 코인샵 잔여 재화 소진", tag: "마감" }] },
-      { week: 13, range: "03/11 ~ 03/18", title: "13주 개근 마감 & 엘리시움 리프", goal: "3/18 시즌 종료 · 엘리시움 안전 리프", tip: "3/17 자유 전직 마감 확인 후 3/18~3/31 내 본섭 엘리시움으로 안전 리프", items: [{ id: "wk13_1", text: "챌린저스 서플라이 13주 개근 최대 보상 수령", tag: "최종" }, { id: "wk13_2", text: "3/17 전 직업 자유 전직 마감 최종 확인", tag: "마감" }, { id: "wk13_3", text: "종료 리프 기간(3/18~3/31) 내 엘리시움 리프 완료", tag: "리프" }] }
+      {"week": 1, "range": "12/17 ~ 12/23", "title": "오픈 · 뷰티 이전 · 260 & 6차 돌파", "goal": "Lv.260 + 6차 완료 · 제네시스 패스 시작", "tip": "첫 주는 메소를 아끼세요. 하버 MAX와 도전자 장비로 버티고, 제네시스 패스(루트 A)와 광산은 첫 주부터 빠짐없이.", "items": [{"id": "wk1_1", "text": "챌섭 신규 여캐 아델 생성 (하버 MAX + 아이템 버닝 PLUS)", "tag": "시작", "pri": "필수"}, {"id": "wk1_2", "text": "뷰티 익스프레스로 설아델루 외형 무료 이전 (1/20 마감)", "tag": "뷰티", "pri": "필수"}, {"id": "wk1_4", "text": "Lv.260 & 6차 전직 완료 + 솔 야누스 1렙 개방", "tag": "레벨", "pri": "필수"}, {"id": "wk1_11", "text": "제네시스 패스(×3) 시작 · 해방 퀘스트 진행 (루트 A)", "tag": "해방", "pri": "필수"}, {"id": "wk1_7", "text": "도전자 장비(아버 PLUS) 미션으로 단계 업그레이드 · 방어구 메소 지출 금지", "tag": "장비", "pri": "필수"}, {"id": "wk1_3", "text": "쇼케이스 2차 선물(상급 EXP 2,000·농장권) 챌섭 수령", "tag": "선물", "pri": "가성비"}, {"id": "wk1_6", "text": "아이템 버닝 PLUS 단계별 미션 진행", "tag": "장비", "pri": "가성비"}, {"id": "wk1_8", "text": "아케인심볼 일퀘·주간퀘 시작 (선택권 올인 · ARC Lv.20 목표)", "tag": "심볼", "pri": "가성비"}, {"id": "wk1_12", "text": "상급 EXP 교환권은 바로 쓰지 말고 모아두기 (264·269·274에서 몰아 쓰기)", "tag": "경험치", "pri": "가성비", "rep": 1}, {"id": "wk1_13", "text": "Lv.264에서 모아둔 상급 EXP 교환권 사용", "tag": "경험치", "pri": "가성비"}, {"id": "wk1_9", "text": "겨울 이벤트 출석·눈 내린 사막 잠수 보상 (다조 180+180)", "tag": "이벤트", "pri": "가성비"}, {"id": "wk1_10", "text": "브론즈·실버 특수 스킬 반지 선택권은 직변 후 직업 기준으로 보관", "tag": "주의", "pri": "가성비", "rep": 1}, {"id": "wk1_5", "text": "서플라이 · 광산(입장권 4장) · 루나 쁘띠 링크 연결", "tag": "주간", "pri": "가성비", "rep": 1}]},
+      {"week": 2, "range": "12/24 ~ 12/30", "title": "Lv.270 달성 · 쇼케이스 선물 마감", "goal": "Lv.270 (노말 힐데 해금) · 드메 세팅", "tip": "12/30(수) 23:59 쇼케이스 선물·윈터 카운트다운 마감. 보조무기·엠블렘은 직변 전까지 에픽 임시 유지.", "items": [{"id": "wk2_1", "text": "12/30(수) 23:59 전 쇼케이스 기념 선물 전량 수령", "tag": "마감", "pri": "필수"}, {"id": "wk2_10", "text": "크림슨 메카베리 농장 입장권은 Lv.280 전까지 쓰지 말고 보관", "tag": "경험치", "pri": "필수", "rep": 1}, {"id": "wk2_5", "text": "윈터 카운트다운 보상 12/30 전 수령 (다조 300)", "tag": "마감", "pri": "필수"}, {"id": "wk2_2", "text": "Lv.270 달성 → 노말 힐데 입장 해금", "tag": "레벨", "pri": "필수"}, {"id": "wk2_8", "text": "보조무기·엠블렘에 레전/에디 스크롤·큐브 사용 금지 (직변 전)", "tag": "주의", "pri": "필수", "rep": 1}, {"id": "wk2_3", "text": "이벤트 링 큐브로 드메(메획/아획) 세팅 + 아케인심볼 집중 강화", "tag": "드메", "pri": "가성비"}, {"id": "wk2_9", "text": "Lv.269에서 모아둔 상급 EXP 교환권 사용", "tag": "경험치", "pri": "가성비"}, {"id": "wk2_6", "text": "노말 힐데 첫 격파 (다조 260 · 티어 점수)", "tag": "시즌 보스", "pri": "가성비"}, {"id": "wk2_7", "text": "골드(15,000)·플래티넘(20,000) 달성 → 다조 100+300", "tag": "티어", "pri": "가성비"}, {"id": "wk2_4", "text": "주간 보스(큐브·어둠의 흔적) + 광산 2주차", "tag": "주간", "pri": "가성비", "rep": 1}]},
+      {"week": 3, "range": "12/31 ~ 01/06", "title": "Lv.275 · 하드 보스 & HEXA 1~9렙", "goal": "Lv.275 · 도전자 장비 상위 미션", "tip": "HEXA는 1~9렙 가성비 구간까지만. 직변하면 HEXA 재화는 환급돼요.", "items": [{"id": "wk3_1", "text": "Lv.275 달성 및 도전자 장비 단계 업그레이드", "tag": "레벨", "pri": "필수"}, {"id": "wk3_4", "text": "제네시스 패스 어둠의 흔적 누적 점검 (해방 주차 계산)", "tag": "해방", "pri": "필수"}, {"id": "wk3_3", "text": "HEXA 코어 1~9렙 투자 + HEXA 버닝 페이백 수령", "tag": "HEXA", "pri": "가성비"}, {"id": "wk3_9", "text": "Lv.274에서 모아둔 상급 EXP 교환권 사용 (275부터 필요 경험치 급증)", "tag": "경험치", "pri": "가성비"}, {"id": "wk3_5", "text": "어센틱심볼 일퀘 시작 (AUT Lv.11 목표)", "tag": "심볼", "pri": "가성비"}, {"id": "wk3_7", "text": "코인샵: 솔 에르다 조각 → 이벤트 링 큐브 → 심볼 순서로 구매", "tag": "코인샵", "pri": "가성비"}, {"id": "wk3_2", "text": "노말/하드 스데·루윌 트라이 (티어 점수 + 흔적)", "tag": "보스", "pri": "가성비"}, {"id": "wk3_8", "text": "헥사스탯 I 20렙 도전 (달성 시 솔 에르다 3개)", "tag": "HEXA", "pri": "선택"}, {"id": "wk3_6", "text": "에픽 던전 주간 루틴 (13주 다조 195)", "tag": "주간", "pri": "가성비", "rep": 1}]},
+      {"week": 4, "range": "01/07 ~ 01/13", "title": "에메랄드 3만점 · 직변 세트 확보", "goal": "에메랄드(30,000점) 달성 → 직업 변경 세트", "tip": "사파이어(40,000점)부터 메획·드롭 +20% 버프. 직업 체험으로 최종 본캐를 정하세요.", "items": [{"id": "wk4_1", "text": "에메랄드(30,000점) 달성 → 챌린저스 직업 변경 세트 확보", "tag": "티어", "pri": "필수"}, {"id": "wk4_3", "text": "직업 체험으로 최종 본캐 결정 (여캐 가능 직업, 미하일 제외)", "tag": "직변 준비", "pri": "필수"}, {"id": "wk4_6", "text": "카르마 레전 스크롤·블랙 큐브는 직변 확정 전까지 사용 보류", "tag": "주의", "pri": "필수", "rep": 1}, {"id": "wk4_2", "text": "사파이어(40,000점) 달성 (메획·드롭 +20%)", "tag": "티어", "pri": "가성비"}, {"id": "wk4_5", "text": "200레벨 비약 ×20은 본섭에서 수령 → 유니온 미보유 직업 Lv.200", "tag": "유니온", "pri": "가성비"}, {"id": "wk4_4", "text": "어센틱심볼 일퀘 + 서플라이·광산 4주차", "tag": "주간", "pri": "가성비", "rep": 1}]},
+      {"week": 5, "range": "01/14 ~ 01/20", "title": "뷰티 마감 · 해방 완료 여부 점검", "goal": "1/20 뷰티 마감 · 완제품 해방 체크", "tip": "해방 완제품이 1~2주 더 걸리면 1/21에 서두르지 말고 완제품 받은 주에 직변하세요 (3/17까지 여유).", "items": [{"id": "wk5_1", "text": "1/20(수) 뷰티 익스프레스 적용 완료 확인", "tag": "마감", "pri": "필수"}, {"id": "wk5_2", "text": "제네시스 완제품 해방 완료 시점 체크 (진행 중 직변 금지)", "tag": "해방", "pri": "필수"}, {"id": "wk5_4", "text": "유니온 챔피언 등록 캐릭터는 직변 전 해제 준비", "tag": "주의", "pri": "필수", "rep": 1}, {"id": "wk5_3", "text": "직변 후 살 교가 보조무기·장신구 매물 조사", "tag": "준비", "pri": "가성비"}, {"id": "wk5_5", "text": "아델 HEXA는 1~9렙까지만 (직변 시 환급)", "tag": "HEXA", "pri": "가성비", "rep": 1}, {"id": "wk5_6", "text": "제네시스 체인지 스크롤(5만 캐시) 필요 여부 확인 (공↔마)", "tag": "해방", "pri": "선택"}]},
+      {"week": 6, "range": "01/21 ~ 01/27", "title": "자유 전직 오픈 & 본캐 전환", "goal": "해방 완료 직후 자유 전직 · 본캐 세팅 개시", "tip": "해방 완제품 상태에서 자유 전직 → 체인지 스크롤 변환 → 교가 보조·엠블렘 본격 투자.", "items": [{"id": "wk6_1", "text": "직업 변경 세트로 자유 전직 (여캐 유지, 미하일 제외)", "tag": "직변", "pri": "필수"}, {"id": "wk6_2", "text": "외형 유지 확인 + 제네시스 체인지 스크롤 변환", "tag": "검증", "pri": "필수"}, {"id": "wk6_4", "text": "환급된 HEXA 재화로 본캐 코어 + 신규 어셈블 스킬 세팅", "tag": "HEXA", "pri": "필수"}, {"id": "wk6_3", "text": "교가화 보조무기 완제품 구매 & 엠블렘 레전드리 투자", "tag": "본캐 투자", "pri": "가성비"}, {"id": "wk6_5", "text": "카르마 블랙 큐브: 제네시스 무기(보보공/보공공) · 엠블렘(공/방무)", "tag": "큐브", "pri": "가성비"}, {"id": "wk6_6", "text": "카르마 레전 잠재 스크롤: 제네시스 무기 → 본캐 엠블렘 순서", "tag": "잠재", "pri": "가성비"}, {"id": "wk6_7", "text": "특수 스킬 반지 4렙 선택 (극딜 → 리레 / 평딜 → 컨티)", "tag": "반지", "pri": "가성비"}, {"id": "wk6_8", "text": "심볼이 새 주스탯으로 변환됐는지 확인", "tag": "검증", "pri": "선택"}]},
+      {"week": 7, "range": "01/28 ~ 02/03", "title": "Lv.280 돌파 & 본캐 장비 18성 교체", "goal": "Lv.280 (하드 힐데 해금) · 방어구/장신구 교체", "tip": "하드 힐데 실전 컷은 헥환 약 5.0만. 본캐 주스탯 장비를 18성 이상으로 순서대로 바꾸세요.", "items": [{"id": "wk7_1", "text": "Lv.280 달성 → 하드 힐데 입장 해금", "tag": "레벨", "pri": "필수"}, {"id": "wk7_7", "text": "크림슨 메카베리 농장 입장권 Lv.280~284에서 전부 사용 (기존 농장 대비 약 +55%)", "tag": "경험치", "pri": "필수"}, {"id": "wk7_2", "text": "본캐 주스탯 방어구·장신구 18성 이상 교체 (도전자 장비 만료 대비)", "tag": "장비", "pri": "가성비"}, {"id": "wk7_5", "text": "신규 6차·어셈블 스킬 + 헥사스탯 I~IV 최적화", "tag": "HEXA", "pri": "가성비"}, {"id": "wk7_3", "text": "시드링(리스트레인트 / 컨티뉴어스 4레벨) 확보", "tag": "반지", "pri": "가성비"}, {"id": "wk7_6", "text": "엠블렘 레전드리 방무/공(마) 줄 맞추기", "tag": "잠재", "pri": "선택"}]},
+      {"week": 8, "range": "02/04 ~ 02/10", "title": "하드 힐데 트라이 & Lv.285 접근", "goal": "하드 힐데(컷 5.0만) 격파 · BEYOND 285", "tip": "지명 검증: 헥환 5.14 레테 하드 힐데 19분컷. 5.0만 이상이면 격파 가능.", "items": [{"id": "wk8_1", "text": "하드 힐데(Lv.280, 컷 약 5.0만) 격파", "tag": "시즌 보스", "pri": "필수"}, {"id": "wk8_4", "text": "마스터(70,000점) 달성 → 큐브 60·메멘토 18성권·250 비약", "tag": "티어", "pri": "가성비"}, {"id": "wk8_5", "text": "메멘토 방어구 18성 강화권: 17성 이하 아케인 방어구에 바로 사용", "tag": "장비", "pri": "가성비"}, {"id": "wk8_6", "text": "250레벨 비약: 본섭 유니온 SSS 핵심 직업에 사용 (메르 쿨감 · 은월/하야토 크뎀)", "tag": "유니온", "pri": "가성비"}, {"id": "wk8_2", "text": "버닝 BEYOND MAX 285 사냥 + 어센틱심볼 강화", "tag": "레벨", "pri": "가성비"}, {"id": "wk8_3", "text": "상위 주간 보스(하드 루윌·진힐라·듄켈·검마) 루틴", "tag": "주간", "pri": "가성비", "rep": 1}]},
+      {"week": 9, "range": "02/11 ~ 02/17", "title": "Lv.285 달성 & 1차 사전 리프 판단", "goal": "Lv.285 (익스 힐데 해금) · 그마 스퍼트", "tip": "그랜드마스터(11만점)가 목표면 챌섭 잔류를 권장해요 (1차 사전 리프 ~2/17).", "items": [{"id": "wk9_1", "text": "Lv.285 달성 (버닝 BEYOND MAX 완료)", "tag": "레벨", "pri": "필수"}, {"id": "wk9_2", "text": "1차 사전 리프(~2/17) vs 잔류 결정", "tag": "리프", "pri": "필수"}, {"id": "wk9_4", "text": "285 이후 서플라이는 본섭 본캐·유챔으로 (조각 40 · 기운 240/주)", "tag": "서플라이", "pri": "가성비"}, {"id": "wk9_3", "text": "HEXA 마스터리·어셈블 Lv.19~20 돌파", "tag": "HEXA", "pri": "가성비"}, {"id": "wk9_5", "text": "카르마 화이트 에디 큐브: 무기·보조·엠블렘 에디 공/마 2줄", "tag": "큐브", "pri": "가성비"}]},
+      {"week": 10, "range": "02/18 ~ 02/24", "title": "체인지 버닝 '메이린' & 그마 달성", "goal": "그랜드마스터(110,000점) 달성", "tip": "2/18 체인지 버닝 시즌2 '메이린' 오픈. 현실 목표는 그랜드마스터(11만점).", "items": [{"id": "wk10_2", "text": "그랜드마스터(110,000점) 달성 점검", "tag": "티어", "pri": "필수"}, {"id": "wk10_4", "text": "솔 야누스 강화권: 본섭 1군 야누스를 Lv.22로 올린 뒤 사용 → 바로 30", "tag": "야누스", "pri": "가성비"}, {"id": "wk10_1", "text": "2/18 체인지 버닝 시즌2 '메이린' 참여", "tag": "이벤트", "pri": "선택"}, {"id": "wk10_5", "text": "HEXA 스탯 메인 8렙 강화권: 메인 7렙 이하 코어에 사용 (챌린저/슈퍼)", "tag": "HEXA", "pri": "선택"}, {"id": "wk10_3", "text": "주간 서플라이·광산 10주차 수령", "tag": "주간", "pri": "가성비", "rep": 1}]},
+      {"week": 11, "range": "02/25 ~ 03/03", "title": "익스트림 힐데 도전 (컷 약 6.3만)", "goal": "익스 힐데 격파 → 칠흑 장신구 상자", "tip": "지명 검증: 헥환 6.5 레테 19분컷 (최소 컷 약 6.3만). 보상은 미트라/창뱃/컴언 선택 상자.", "items": [{"id": "wk11_4", "text": "시드링 리레/컨티 4렙 확보 확인", "tag": "반지", "pri": "가성비"}, {"id": "wk11_2", "text": "HEXA 버닝 페이백 남은 구간 체크", "tag": "HEXA", "pri": "가성비"}, {"id": "wk11_1", "text": "헥환 6.3만 이상이면 익스트림 힐데 도전", "tag": "엔드 보스", "pri": "선택"}, {"id": "wk11_3", "text": "칠흑 상자는 본캐에 없는 부위로 선택 (미트라/창뱃/컴언)", "tag": "장비", "pri": "선택"}]},
+      {"week": 12, "range": "03/04 ~ 03/10", "title": "시즌 마무리 & 미수령 보상 점검", "goal": "광산 입장권 · 코인샵 재화 전량 소진", "tip": "이월된 광산 입장권과 코인샵 재화를 모두 쓰세요. 리프 불가 품목은 들고 나갈 수 없어요.", "items": [{"id": "wk12_1", "text": "이월된 솔 에르다 광산 입장권 전량 소진", "tag": "마감", "pri": "필수"}, {"id": "wk12_2", "text": "챌린저스 코인샵 · 겨울 코인샵 남은 재화 소진", "tag": "마감", "pri": "필수"}, {"id": "wk12_3", "text": "리프 불가 품목(메멘토 큐브·브론즈 에디 큐브·17성권) 전부 사용", "tag": "마감", "pri": "필수"}]},
+      {"week": 13, "range": "03/11 ~ 03/18", "title": "13주 개근 마감 & 엘리시움 리프", "goal": "3/18 시즌 종료 · 엘리시움 리프", "tip": "3/17 자유 전직 마감을 확인하고 3/18~3/31 시즌 종료 리프 기간에 엘리시움으로 옮기세요.", "items": [{"id": "wk13_1", "text": "챌린저스 서플라이 13주 개근 보상 수령", "tag": "최종", "pri": "필수"}, {"id": "wk13_2", "text": "3/17 전 자유 전직 마감 최종 확인", "tag": "마감", "pri": "필수"}, {"id": "wk13_3", "text": "시즌 종료 리프(3/18~3/31) 기간 내 엘리시움 리프 완료", "tag": "리프", "pri": "필수"}]}
     ];
 
     const defaultState = () => ({
@@ -2445,16 +2467,10 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
 
       const wObj = WEEKLY_ROADMAP.find(w => w.week === curW) || WEEKLY_ROADMAP[0];
       document.getElementById("homeWeekTitle").textContent = `이번 주 육성 가이드 (${wObj.week}주차 · ${wObj.range})`;
-      document.getElementById("homeWeekPreview").innerHTML = wObj.items.map(it => {
-        const done = !!state.weekChecks[it.id];
-        return `
-          <label class="check-row ${done ? 'done' : ''}">
-            <input type="checkbox" data-wkguide-home="${it.id}" ${done ? 'checked' : ''} />
-            <span class="check-text">${esc(it.text)}</span>
-            <span class="check-meta">${esc(it.tag)}</span>
-          </label>
-        `;
-      }).join("");
+      const homeOverdue = getOverdueItems(wObj.week).filter(it => it.pri === "필수");
+      document.getElementById("homeWeekPreview").innerHTML =
+        homeOverdue.map(it => weekRow(it, "data-wkguide-home", true)).join("") +
+        sortByPri(wObj.items).filter(it => it.pri !== "선택").map(it => weekRow(it, "data-wkguide-home")).join("");
 
       const totalP = PHASE_DATA.reduce((a, p) => a + p.items.length, 0);
       const doneP = PHASE_DATA.reduce((a, p) => a + p.items.filter(i => state.checks[i.id]).length, 0);
@@ -2543,6 +2559,22 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
     });
 
     // PAGE 2: Weekly Guide
+    const PRI_ORDER = { "필수": 0, "가성비": 1, "선택": 2 };
+    const PRI_CLASS = { "필수": "must", "가성비": "value", "선택": "opt" };
+    function sortByPri(items) { return [...items].sort((a, b) => (PRI_ORDER[a.pri] ?? 3) - (PRI_ORDER[b.pri] ?? 3)); }
+    // 이전 주차의 미완료 필수·가성비 항목 (매주 반복 항목은 지난 주 것을 할 수 없으니 제외)
+    function getOverdueItems(week) {
+      const out = [];
+      WEEKLY_ROADMAP.filter(w => w.week < week).forEach(w => w.items.forEach(it => {
+        if (!it.rep && it.pri !== "선택" && !state.weekChecks[it.id]) out.push({ ...it, fromWeek: w.week });
+      }));
+      return sortByPri(out);
+    }
+    function weekRow(it, attr, isOverdue) {
+      const done = !!state.weekChecks[it.id];
+      const must = isOverdue && it.pri === "필수";
+      return `<label class="check-row ${done ? 'done' : ''} ${must ? 'overdue' : ''}"><input type="checkbox" ${attr}="${it.id}" ${done ? 'checked' : ''} /><span class="check-text">${esc(it.text)}${must ? ` <span class="t-danger" style="font-size:12px;">꼭 하기</span>` : ""}</span><span class="check-meta">${isOverdue ? `${it.fromWeek}주차 · ` : ""}${esc(it.tag)} <span class="tag ${PRI_CLASS[it.pri] || 'opt'}">${esc(it.pri || "선택")}</span></span></label>`;
+    }
     function renderWeeklyGuide() {
       const curW = getCurrentSeasonWeek();
       if (!state.selectedWeek || state.selectedWeek < 1 || state.selectedWeek > 13) state.selectedWeek = curW;
@@ -2553,27 +2585,33 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       document.getElementById("weekPickerBar").innerHTML = WEEKLY_ROADMAP.map(w => {
         const isSel = w.week === state.selectedWeek;
         const wDone = w.items.filter(i => state.weekChecks[i.id]).length;
-        const star = w.week === 6 ? " ★직변" : w.week === curW ? " ·현재" : "";
+        const star = w.week === 6 ? " · 직변" : w.week === curW ? " · 현재" : "";
         return `<button class="${isSel ? 'btn-primary' : ''}" style="padding:6px 11px; font-size:12.5px; ${wDone===w.items.length && !isSel ? 'border-color:var(--ok); color:var(--ok);' : ''}" data-pick-week="${w.week}">${w.week}주차${star}</button>`;
       }).join("");
 
       const w = WEEKLY_ROADMAP.find(x => x.week === state.selectedWeek) || WEEKLY_ROADMAP[0];
+      const overdue = getOverdueItems(w.week);
       const wDone = w.items.filter(i => state.weekChecks[i.id]).length;
       const pct = Math.round((wDone / w.items.length) * 100);
       document.getElementById("weekDetailBox").innerHTML = `
         <div class="banner ${w.week === 6 ? 'warn' : 'info'}">
           <strong>${w.week}주차 (${esc(w.range)}) 가이드:</strong> ${esc(w.tip)}
         </div>
+        ${overdue.length ? `
+        <div class="card" style="margin-bottom:18px;">
+          <div style="padding:14px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:baseline;">
+            <strong class="t-danger">지난 주에 못 한 것 ${overdue.length}개</strong>
+            <span class="t-3" style="font-size:12.5px;">체크하면 사라져요</span>
+          </div>
+          ${overdue.map(it => weekRow(it, "data-wkguide", true)).join("")}
+        </div>` : ""}
         <div class="card">
           <div style="padding:16px 18px 12px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
             <div><strong>${w.week}주차 · ${esc(w.title)}</strong> <span class="t-3" style="margin-left:8px; font-size:12.5px;">목표: ${esc(w.goal)}</span></div>
             <span class="num t-2">${wDone}/${w.items.length} (${pct}%)</span>
           </div>
           <div style="padding:10px 18px 0;"><div class="bar-wrap"><div class="bar-fill ${pct===100?'ok':''}" style="width:${pct}%"></div></div></div>
-          ${w.items.map(it => {
-            const isDone = !!state.weekChecks[it.id];
-            return `<label class="check-row ${isDone?'done':''}"><input type="checkbox" data-wkguide="${it.id}" ${isDone?'checked':''} /><span class="check-text">${esc(it.text)}</span><span class="check-meta">${esc(it.tag)}</span></label>`;
-          }).join("")}
+          ${sortByPri(w.items).map(it => weekRow(it, "data-wkguide")).join("")}
         </div>
       `;
     }
