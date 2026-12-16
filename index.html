@@ -2453,7 +2453,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       }
       if (lv >= 260 && hStats.length < 3) recs.push({ priority: 80, category: "HEXA 스탯", target: `현재 ${hStats.length}개 슬롯 개방 (12/17 헥사4 추가)`, action: "미개방 HEXA 스탯 개방 및 메인 Lv.6+ 세팅", reason: "적은 조각으로 크뎀·보공·공/마 동시 확보", tone: "primary" });
       const ied = parseFloat(st["방어율 무시"] || "0"), crit = parseFloat(st["크리티컬 확률"] || "0");
-      if (crit > 0 && crit < 100) recs.push({ priority: 87, category: "스탯 밸런스", target: `크리티컬 확률 ${crit}%`, action: "하이퍼스탯·유니온·링크로 크확 100% 보정", reason: "무자본 즉시 해결 가능", tone: "danger" });
+      if (crit > 0 && crit < 90) recs.push({ priority: 87, category: "스탯 밸런스", target: `크리티컬 확률 ${crit}% · 쓸샵 포함 ${Math.round((crit + 10) * 10) / 10}%`, action: `하이퍼스탯·유니온·링크로 기본 크확 90% 보정 (+${Math.round((90 - crit) * 10) / 10}% 추가 시 실전 100%)`, reason: "쓸만한 샤프 아이즈(+10%) 기준 무자본 즉시 해결", tone: "danger" });
       if (ied > 0 && ied < 93) recs.push({ priority: 90, category: "방무 · 보약", target: `방어율 무시 ${ied}% (권장 93~95%+)`, action: "겨울 이벤트 보약(방무·보공) + 유니온/아티팩트로 94%+ 확보", reason: "하세렌/노칼 380% 방어율 실전 딜 손실 방지", tone: "warn" });
       const wseWeak = eq.filter(it => (it.slot === "무기" || it.slot === "보조무기" || it.slot === "엠블렘") && (it.potential_grade !== "레전드리" || !it.additional_grade || it.additional_grade === "레어"));
       if (wseWeak.length) {
