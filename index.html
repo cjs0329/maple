@@ -2558,7 +2558,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
             <div class="card" style="padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; cursor:pointer;" data-jump-char="${esc(beautySrc.name)}">
               <div style="display:flex; align-items:center; gap:10px;">
                 <span class="tag">챌린저스3</span>
-                <strong>${esc(beautySrc.name)}</strong>
+                <span class="name-with-sync"><strong>${esc(beautySrc.name)}</strong>${syncCharBtnHtml(beautySrc.name)}</span>
                 <span class="t-2" style="font-size:12.5px;">Lv.${beautySrc.level} ${esc(beautySrc.class)}</span>
               </div>
               <span class="t-3" style="font-size:12px;">${fmtKoreanCP(getDisplayCP(beautySrc))}</span>
