@@ -21,7 +21,7 @@ import urllib.request
 from typing import Any
 
 BASE_URL = "https://open.api.nexon.com/maplestory/v1"
-CHARACTERS = ["설아델루", "레테의잔", "큔랄", "른웽"]
+CHARACTERS = ["레테의잔", "큔랄", "른웽", "새루에"]
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROSTER_PATH = REPO_ROOT / "maple" / "roster.json"
