@@ -2664,6 +2664,13 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       state.patchChecks[id] = e.target.checked; saveState(); renderPatchVerify();
     });
 
+    // 캐릭터별 스펙업 메모 (입력 중 재렌더하면 커서가 튀므로 저장만)
+    document.addEventListener("input", e => {
+      const name = e.target.dataset?.charmemo;
+      if (!name) return;
+      (state.charMemos ||= {})[name] = e.target.value; saveState();
+    });
+
     // PAGE 2: Weekly Guide
     const PRI_ORDER = { "필수": 0, "가성비": 1, "선택": 2 };
     const PRI_CLASS = { "필수": "must", "가성비": "value", "선택": "opt" };
@@ -3123,6 +3130,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
             </div>
             ${presetBarHtml}
           </div>
+        </div>
+
+        <div class="section" style="margin-bottom:18px;">
+          <div class="sec-head"><span class="sec-title">스펙업 메모</span><span class="sec-sub">자동 저장 · 이 캐릭터만</span></div>
+          <textarea data-charmemo="${esc(c.name)}" rows="4" style="width:100%; resize:vertical;" placeholder="다음에 할 스펙업, 살 매물, 시세 등을 적어두세요">${esc((state.charMemos || {})[c.name] || "")}</textarea>
         </div>
 
         <div class="tabs">
