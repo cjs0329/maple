@@ -1909,7 +1909,7 @@
               </div>
               <div class="form-row" style="margin-top:6px;">
                 <label>자유 메모장 (자동 저장)</label>
-                <textarea id="cfgMemo" rows="7" placeholder="패치노트 메모, 매물 시세, 개인 일정을 기록하세요."></textarea>
+                <textarea id="cfgMemo" rows="7" spellcheck="false" placeholder="패치노트 메모, 매물 시세, 개인 일정을 기록하세요."></textarea>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
                 <button class="btn-primary" id="btnCopySummary">요약 복사</button>
@@ -3134,7 +3134,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
 
         <div class="section" style="margin-bottom:18px;">
           <div class="sec-head"><span class="sec-title">스펙업 메모</span><span class="sec-sub">자동 저장 · 이 캐릭터만</span></div>
-          <textarea data-charmemo="${esc(c.name)}" rows="4" style="width:100%; resize:vertical;" placeholder="다음에 할 스펙업, 살 매물, 시세 등을 적어두세요">${esc((state.charMemos || {})[c.name] || "")}</textarea>
+          <textarea data-charmemo="${esc(c.name)}" rows="9" spellcheck="false" style="width:100%; min-height:200px; resize:vertical; padding:14px 16px; line-height:1.7; font-size:14px;" placeholder="다음에 할 스펙업, 살 매물, 시세 등을 적어두세요">${esc((state.charMemos || {})[c.name] || "")}</textarea>
         </div>
 
         <div class="tabs">
