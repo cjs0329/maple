@@ -823,6 +823,7 @@
       .qchar-btn span:not(.qchar-ava) { display: none; }
       .qchar-btn { padding: 4px; }
     }
+    tr.gear-picked td { background: var(--surface-2); }
   </style>
 </head>
 <body>
@@ -843,6 +844,7 @@
         <div class="nav-group-title">본섭</div>
         <button class="side-item" data-go="roster"><span>내 캐릭터</span><span class="side-tag">API</span></button>
         <button class="side-item" data-go="spec" data-sub="rec"><span>다음 스펙업 추천</span><span class="side-tag">TOP5</span></button>
+        <button class="side-item" data-go="gear"><span>장신구 · 보조 비교</span></button>
         <button class="side-item" data-go="spec" data-sub="ucham"><span>유니온 챔피언</span></button>
         <button class="side-item" data-go="spec" data-sub="bossguide"><span>보스별 스펙 기준</span></button>
       </div>
@@ -1259,6 +1261,8 @@
         </section>
 
         <!-- PAGE 4: 캐릭터 상세 / 목록 / 비교 -->
+        <section class="page" id="page-gear"><div id="gearRoot"></div></section>
+
         <section class="page" id="page-roster">
           <div id="rosterContent"></div>
         </section>
@@ -2115,7 +2119,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         const def = defaultState();
         return {
           ...def, ...parsed,
-          activePage: ["home","plan","weekly","spec","roster","boss","rewards","rules"].includes(parsed.activePage) ? parsed.activePage : "home",
+          activePage: ["home","plan","weekly","spec","roster","boss","rewards","rules","gear"].includes(parsed.activePage) ? parsed.activePage : "home",
           cfg: { ...def.cfg, ...(parsed.cfg || {}) },
           bossSel: { ...def.bossSel, ...(parsed.bossSel || {}) },
           weekChecks: { ...(parsed.weekChecks || {}) },
@@ -2236,6 +2240,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       if (pageId === "weekly") renderWeeklyGuide();
       if (pageId === "roster") renderRoster();
       if (pageId === "rewards") renderRewards();
+      if (pageId === "gear") renderGear();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -2662,6 +2667,221 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       const id = e.target.dataset.pv;
       if (!id) return;
       state.patchChecks[id] = e.target.checked; saveState(); renderPatchVerify();
+    });
+
+
+    // ===== 장신구 고르기 =====
+    // 능력치: 나무위키 보스 장신구/여명/칠흑 세트 문서 (2026-12 기준). [세트, 레벨, 최대 별, 기본 올스탯, 기본 공마]
+    const GEAR_SLOTS = [
+      { id: "face", name: "얼굴장식", n: 1, tip: "트왈마 추천. 노작이 아주 싸고 22성까지 돼요. 루컨마(칠흑)는 나중 단계." },
+      { id: "eye", name: "눈장식", n: 1, tip: "파풀마가 무난해요. 22성까지 되고, 눈장식은 여명이 없어서 마깃안(칠흑) 전까지 오래 써요. 블빈마는 20성이 끝." },
+      { id: "ear", name: "귀고리", n: 1, tip: "에스텔라 추천. 160제라 같은 17성이어도 데아보다 스탯이 높고 여명 세트에 들어가요." },
+      { id: "ring", name: "반지", n: 4, tip: "4칸 중 리레·컨티 같은 특수 반지가 칸을 써요. 가엔링은 1,000만 메소 주문서로 여명 가엔링으로 바꿔 쓰는 게 기본." },
+      { id: "pend", name: "펜던트", n: 2, tip: "2칸. 데브펜(여명) + 도미 또는 매커(보장)가 무난." },
+      { id: "belt", name: "벨트", n: 1, tip: "17성에선 골클벨과 분자벨 차이가 작아요. 몽벨은 200제라 같은 17성도 강화비가 훨씬 비싸요." },
+      { id: "shoulder", name: "어깨장식", n: 1, tip: "160레벨부터는 어깨를 방어구 세트로 채우는 경우가 많아요. 로블숄은 15성까지." },
+      { id: "etc", name: "포켓 · 뱃지", n: 2, tip: "스타포스가 없어요. 보장 세트 개수 채우기용." }
+    ];
+    const GEAR_ITEMS = [
+      ["face", "응축된 힘의 결정석", "응축", "보장", 110, 10, 5, 5],
+      ["face", "트와일라이트 마크", "트왈마", "여명", 140, 30, 5, 5],
+      ["face", "루즈 컨트롤 머신 마크", "루컨마", "칠흑", 160, 30, 10, 10],
+      ["eye", "아쿠아틱 레터 눈장식", "아쿠아틱", "보장", 100, 8, 6, 1],
+      ["eye", "블랙빈 마크", "블빈마", "보장", 135, 20, 7, 1],
+      ["eye", "파풀라투스 마크", "파풀마", "보장", 145, 30, 8, 1],
+      ["eye", "마력이 깃든 안대", "마깃안", "칠흑", 160, 30, 15, 3],
+      ["ear", "데아 시두스 이어링", "데아", "보장", 130, 20, 5, 2],
+      ["ear", "에스텔라 이어링", "에스텔라", "여명", 160, 30, 7, 2],
+      ["ear", "커맨더 포스 이어링", "커포", "칠흑", 200, 30, 7, 5],
+      ["ring", "실버블라썸 링", "실블링", "보장", 110, 10, 5, 2],
+      ["ring", "고귀한 이피아의 반지", "고피아", "보장", 120, 15, 5, 2],
+      ["ring", "여명의 가디언 엔젤 링", "가엔링", "여명", 160, 30, 5, 2],
+      ["ring", "거대한 공포", "거공", "칠흑", 200, 30, 5, 4],
+      ["pend", "매커네이터 펜던트", "매커", "보장", 120, 15, 10, 1],
+      ["pend", "카오스 혼테일의 목걸이", "카혼목", "보장", 120, 15, 10, 2],
+      ["pend", "도미네이터 펜던트", "도미", "보장", 140, 30, 20, 3],
+      ["pend", "데이브레이크 펜던트", "데브펜", "여명", 140, 30, 8, 2],
+      ["pend", "고통의 근원", "고근", "칠흑", 160, 30, 10, 3],
+      ["belt", "골든 클로버 벨트", "골클벨", "보장", 140, 30, 15, 1],
+      ["belt", "분노한 자쿰의 벨트", "분자벨", "보장", 150, 30, 18, 1],
+      ["belt", "몽환의 벨트", "몽벨", "칠흑", 200, 30, 50, 6],
+      ["shoulder", "로얄 블랙메탈 숄더", "로블숄", "보장", 120, 15, 10, 6],
+      ["etc", "핑크빛 성배", "성배", "보장", 140, 0, 5, 5],
+      ["etc", "크리스탈 웬투스 뱃지", "웬투스", "보장", 130, 0, 10, 5]
+    ].map(([slot, name, nick, set, lv, max, st, atk]) => ({ id: nick, slot, name, nick, set, lv, max, st, atk }));
+    // 장신구 스타포스: 1~5성 +2, 6~15성 +3, 16성부터 레벨 구간별 [스탯/별, 16·17·18성 공마]
+    const SF_HIGH = { 130: [7, [7, 8, 9]], 140: [9, [8, 9, 10]], 150: [11, [9, 10, 11]], 160: [13, [10, 11, 12]], 200: [15, [12, 13, 14]] };
+    function sfGain(lv, star) {
+      const [ps, pa] = SF_HIGH[lv >= 200 ? 200 : lv >= 160 ? 160 : lv >= 150 ? 150 : lv >= 140 ? 140 : 130];
+      let st = 0, atk = 0;
+      for (let s = 1; s <= star; s++) { if (s <= 5) st += 2; else if (s <= 15) st += 3; else { st += ps; atk += pa[s - 16]; } }
+      return { st, atk };
+    }
+    console.assert(sfGain(160, 17).st === 66 && sfGain(160, 17).atk === 21 && sfGain(200, 18).atk === 39 && sfGain(130, 17).st === 54, "sfGain");
+    // 세트 효과 (단계별 추가분): [올스탯, 공마, 기타]
+    const GEAR_SET_FX = {
+      "보장": { 3: [10, 5, ""], 5: [10, 5, ""], 7: [10, 10, "방무 +10%"], 9: [15, 10, "보공 +10%"] },
+      "여명": { 2: [10, 10, "보공 +10%"], 3: [10, 10, ""], 4: [10, 10, "방무 +10%"] },
+      "칠흑": { 2: [10, 10, "보공 +10%"], 3: [10, 10, "방무 +10%"], 4: [15, 15, "크뎀 +5%"], 5: [15, 15, "보공 +10%"], 6: [15, 15, "방무 +10%"], 7: [15, 15, "크뎀 +5%"], 8: [15, 15, "보공 +10%"], 9: [15, 15, "크뎀 +5%"] }
+    };
+    const GEAR_REC = ["트왈마", "파풀마", "에스텔라", "가엔링", "데브펜", "도미", "골클벨", "성배", "웬투스"];
+    const gearScore = (st, atk) => st + atk * 4; // 대략 공마 1 = 주스탯 4
+
+    function gearPlan() {
+      state.gear ||= {};
+      const name = state.gearChar || CHALL_CHAR;
+      return (state.gear[name] ||= { star: 17, pick: {}, price: {} });
+    }
+    function renderGear() {
+      const root = document.getElementById("gearRoot");
+      if (!root) return;
+      const who = state.gearChar || CHALL_CHAR, plan = gearPlan(), star = plan.star;
+      const itemStat = it => { const s = Math.min(star, it.max), g = sfGain(it.lv, s); return { s, st: it.st + g.st, atk: it.atk + g.atk }; };
+      const picked = GEAR_ITEMS.filter(it => plan.pick[it.id]);
+      const price = id => { const v = parseFloat(plan.price[id]); return isNaN(v) ? null : v; };
+
+      // 합계 + 세트 효과
+      let tSt = 0, tAtk = 0, tPrice = 0, unpriced = 0;
+      picked.forEach(it => { const v = itemStat(it); tSt += v.st; tAtk += v.atk; const p = price(it.id); if (p == null) unpriced++; else tPrice += p; });
+      const setLines = Object.entries(GEAR_SET_FX).map(([set, fx]) => {
+        const cnt = picked.filter(it => it.set === set).length;
+        if (!cnt) return "";
+        const got = Object.entries(fx).filter(([k]) => cnt >= Number(k));
+        got.forEach(([, [s, a]]) => { tSt += s; tAtk += a; });
+        const extra = got.map(([, v]) => v[2]).filter(Boolean);
+        return `<div><strong>${set} ${cnt}세트</strong> <span class="t-2">${got.length ? `올스탯 +${got.reduce((x, [, v]) => x + v[0], 0)} · 공마 +${got.reduce((x, [, v]) => x + v[1], 0)}${extra.length ? " · " + extra.join(" · ") : ""}` : "효과 없음"}</span></div>`;
+      }).join("");
+
+      const rowHtml = it => {
+        const v = itemStat(it), sc = gearScore(v.st, v.atk), p = price(it.id);
+        return `<tr class="${plan.pick[it.id] ? "gear-picked" : ""}">
+          <td class="c"><input type="checkbox" data-gpick="${it.id}" ${plan.pick[it.id] ? "checked" : ""} aria-label="${esc(it.name)} 목표로" /></td>
+          <td><strong>${esc(it.nick)}</strong> <span class="t-3" style="font-size:12px;">${esc(it.name)}</span>${GEAR_REC.includes(it.id) ? ' <span class="tag value">추천</span>' : ""}</td>
+          <td><span class="tag">${it.set}</span></td>
+          <td class="r num">${it.lv}</td>
+          <td class="r num">${it.max ? (v.s < star ? `${v.s}성 (최대)` : `${v.s}성`) : "-"}</td>
+          <td class="r num">${v.st} / ${v.atk}</td>
+          <td class="r num"><strong>${sc}</strong></td>
+          <td class="r"><input type="number" step="0.01" min="0" inputmode="decimal" data-gprice="${it.id}" value="${esc(plan.price[it.id] ?? "")}" placeholder="억" style="width:84px; text-align:right;" /></td>
+          <td class="r num t-2">${p ? (sc / p).toFixed(1) : "-"}</td>
+        </tr>`;
+      };
+
+      root.innerHTML = `
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">장신구 · 보조 비교</h1>
+            <p class="page-sub">능력치는 나무위키 기준이고 잠재·추옵은 빠져 있어요 · 가격은 직접 입력 (억 메소)</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:18px;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">${TARGET_CHARS.map(n => `<button data-gchar="${esc(n)}" class="${n === who ? "btn-primary" : ""}">${esc(n)}</button>`).join("")}</div>
+          <div style="display:flex; gap:6px;">${[15, 17, 18].map(s => `<button data-gstar="${s}" class="${s === star ? "btn-primary" : ""}">${s}성</button>`).join("")}</div>
+        </div>
+
+        <div class="card card-pad" style="margin-bottom:22px;">
+          <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:baseline;">
+            <strong style="font-size:15px;">${esc(who)} 목표 ${picked.length}개</strong>
+            <span class="num" style="font-size:15px;">합계 <strong>${tPrice ? fmtNum(Math.round(tPrice * 100) / 100) : 0}억</strong>${unpriced ? ` <span class="t-3" style="font-size:12px;">(가격 미입력 ${unpriced}개)</span>` : ""}</span>
+          </div>
+          <div class="t-2" style="font-size:13px; margin:8px 0 10px;">${picked.length ? picked.map(it => esc(it.nick)).join(" · ") : "아래 표에서 살 장신구를 체크하세요"}</div>
+          ${picked.length ? `<div style="font-size:13px; display:flex; flex-direction:column; gap:4px;">
+            <div>장신구 ${star}성 + 세트 효과 합계: <strong class="num">올스탯 +${tSt} · 공마 +${tAtk}</strong> <span class="t-3">(환산 ${gearScore(tSt, tAtk)})</span></div>
+            ${setLines}
+          </div>` : ""}
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button data-gpreset="rec">저자본 추천 조합 체크</button>
+            <button data-gpreset="clear">체크 모두 해제</button>
+          </div>
+          <div class="t-3" style="font-size:12px; margin-top:10px;">저자본 추천: 4여명(트왈마 · 에스텔라 · 가엔링 · 데브펜) + 보장 5세트(파풀마 · 골클벨 · 도미 · 성배 · 웬투스). 스타포스 스탯은 모든 주스탯에 붙어서 직업을 바꿔도 그대로 살아요. 칠흑 세트 개수에는 이 표에 없는 부위(엠블렘 · 뱃지 · 포켓 등)가 빠져 있어요.</div>
+        </div>
+
+        ${GEAR_SLOTS.map(sl => `
+          <div class="section">
+            <div class="sec-head"><span class="sec-title">${sl.name}</span><span class="sec-sub">${sl.n > 1 ? `최대 ${sl.n}개 · ` : ""}${esc(sl.tip)}</span></div>
+            <div class="card">
+              <table>
+                <thead><tr><th class="c" style="width:52px;">목표</th><th>아이템</th><th>세트</th><th class="r">Lv</th><th class="r">별</th><th class="r">올스탯 / 공마</th><th class="r">환산</th><th class="r">가격(억)</th><th class="r">1억당</th></tr></thead>
+                <tbody>${GEAR_ITEMS.filter(it => it.slot === sl.id).map(rowHtml).join("")}</tbody>
+              </table>
+            </div>
+          </div>`).join("")}
+
+        ${subWeaponCompareHtml(who)}
+
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">${esc(who)} 메모</span><span class="sec-sub">자동 저장</span></div>
+          <textarea data-charmemo="${esc(who)}" rows="8" spellcheck="false" style="width:100%; min-height:180px; resize:vertical; padding:14px 16px; line-height:1.7; font-size:14px;" placeholder="다음에 할 스펙업, 매물 조건, 시세 등을 적어두세요">${esc((state.charMemos || {})[who] || "")}</textarea>
+        </div>
+        <p class="t-3" style="font-size:12px;">환산 = 올스탯 + 공마 × 4 (대략). 세트 효과는 체크한 장신구 기준이에요.</p>
+      `;
+    }
+    // 보조무기 잠재 한 줄이 최종 데미지를 몇 % 올리는지 (공%, 보공%, 방무%)
+    function subFinalDmg(base, line) {
+      const { atkPct, dmgPct, ied, pdr } = base;
+      if (line.k === "atk") return ((100 + atkPct + line.v) / (100 + atkPct) - 1) * 100;
+      if (line.k === "boss") return ((100 + dmgPct + line.v) / (100 + dmgPct) - 1) * 100;
+      const i0 = ied / 100, i1 = 1 - (1 - i0) * (1 - line.v / 100), p = pdr / 100; // 방무는 곱연산
+      return (Math.max(0, 1 - p * (1 - i1)) / Math.max(0.0001, 1 - p * (1 - i0)) - 1) * 100;
+    }
+    console.assert(Math.abs(subFinalDmg({ atkPct: 100, dmgPct: 200, ied: 90, pdr: 300 }, { k: "boss", v: 30 }) - 10) < 1e-9, "subFinalDmg boss");
+    const SUB_LINES = [
+      { k: "atk", v: 9, label: "공 +9% (유니크)" }, { k: "atk", v: 12, label: "공 +12% (레전드리)" },
+      { k: "boss", v: 30, label: "보공 +30%" }, { k: "boss", v: 35, label: "보공 +35%" }, { k: "boss", v: 40, label: "보공 +40%" },
+      { k: "ied", v: 30, label: "방무 +30%" }, { k: "ied", v: 35, label: "방무 +35%" }, { k: "ied", v: 40, label: "방무 +40%" }
+    ];
+    function subBase(who) {
+      state.subCalc ||= {};
+      if (!state.subCalc[who]) { // 동기화된 캐릭이면 API 스탯으로 시작값 채우기
+        const st = (rosterData.characters || []).find(c => c.name === who)?.stats || {};
+        const num = k => Number(String(st[k] ?? "").replace(/[^\d.]/g, "")) || 0;
+        state.subCalc[who] = { atkPct: 60, dmgPct: Math.round(num("보스 몬스터 데미지") + num("데미지")) || 200, ied: num("방어율 무시") || 85, pdr: 300 };
+      }
+      return state.subCalc[who];
+    }
+    function subWeaponCompareHtml(who) {
+      const b = subBase(who);
+      const rows = SUB_LINES.map(l => ({ ...l, fd: subFinalDmg(b, l) })).sort((x, y) => y.fd - x.fd);
+      const best = rows[0].fd;
+      const inp = (key, label, hint) => `<div class="form-row"><label>${label}</label><input type="number" step="0.1" inputmode="decimal" data-subcalc="${key}" value="${esc(b[key])}" /><span class="t-3" style="font-size:11.5px;">${hint}</span></div>`;
+      return `
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">보조무기 잠재 한 줄 비교 (${esc(who)})</span><span class="sec-sub">최종 데미지 몇 % 오르는지</span></div>
+          <div class="card card-pad">
+            <div class="form-grid" style="margin-bottom:14px;">
+              ${inp("atkPct", "현재 공격력 %", "장비·잠재·유니온 등 공% 합")}
+              ${inp("dmgPct", "현재 데미지 % + 보공 %", "스탯창 데미지 + 보스 데미지")}
+              ${inp("ied", "현재 방어율 무시 %", "스탯창 값")}
+              ${inp("pdr", "보스 방어율 %", "검마·세렌급 300, 더 높은 보스는 380 등")}
+            </div>
+            <table>
+              <thead><tr><th>잠재 한 줄</th><th class="r">최종 데미지</th><th style="width:40%;"></th></tr></thead>
+              <tbody>${rows.map(r => `<tr><td>${r.label}</td><td class="r num"><strong>+${r.fd.toFixed(2)}%</strong></td><td><div class="bar-wrap"><div class="bar-fill" style="width:${best > 0 ? Math.max(2, r.fd / best * 100) : 0}%"></div></div></td></tr>`).join("")}</tbody>
+            </table>
+            <p class="t-3" style="font-size:12px; margin-top:10px;">한 줄씩 따로 계산한 값이에요. 공%는 공격력에, 보공은 데미지%와 더해서, 방무는 곱연산으로 들어가요. 새루에가 아직 동기화 전이면 시작값은 대략치라 스탯창 보고 고쳐 주세요.</p>
+          </div>
+        </div>`;
+    }
+    document.getElementById("gearRoot").addEventListener("click", e => {
+      const b = e.target.closest("[data-gchar],[data-gstar],[data-gpreset]");
+      if (!b) return;
+      if (b.dataset.gchar) state.gearChar = b.dataset.gchar;
+      if (b.dataset.gstar) gearPlan().star = Number(b.dataset.gstar);
+      if (b.dataset.gpreset === "rec") gearPlan().pick = Object.fromEntries(GEAR_REC.map(id => [id, true]));
+      if (b.dataset.gpreset === "clear") gearPlan().pick = {};
+      saveState(); renderGear();
+    });
+    document.getElementById("gearRoot").addEventListener("change", e => {
+      const { gpick, gprice, subcalc } = e.target.dataset;
+      if (subcalc) { const v = parseFloat(e.target.value); if (!isNaN(v)) subBase(state.gearChar || CHALL_CHAR)[subcalc] = v; saveState(); renderGear(); return; }
+      if (gpick) { const sl = GEAR_SLOTS.find(s => s.id === GEAR_ITEMS.find(i => i.id === gpick).slot); const plan = gearPlan();
+        const same = GEAR_ITEMS.filter(i => i.slot === sl.id && i.id !== gpick && plan.pick[i.id]);
+        if (e.target.checked && sl.n === 1) same.forEach(i => delete plan.pick[i.id]); // 한 칸짜리 부위는 바꿔 끼우기
+        else if (e.target.checked && same.length >= sl.n) { e.target.checked = false; return; } // 칸 초과
+        plan.pick[gpick] = e.target.checked; }
+      else if (gprice) gearPlan().price[gprice] = e.target.value;
+      else return;
+      saveState(); renderGear();
     });
 
     // 캐릭터별 스펙업 메모 (입력 중 재렌더하면 커서가 튀므로 저장만)
@@ -3130,11 +3350,6 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
             </div>
             ${presetBarHtml}
           </div>
-        </div>
-
-        <div class="section" style="margin-bottom:18px;">
-          <div class="sec-head"><span class="sec-title">스펙업 메모</span><span class="sec-sub">자동 저장 · 이 캐릭터만</span></div>
-          <textarea data-charmemo="${esc(c.name)}" rows="9" spellcheck="false" style="width:100%; min-height:200px; resize:vertical; padding:14px 16px; line-height:1.7; font-size:14px;" placeholder="다음에 할 스펙업, 살 매물, 시세 등을 적어두세요">${esc((state.charMemos || {})[c.name] || "")}</textarea>
         </div>
 
         <div class="tabs">
