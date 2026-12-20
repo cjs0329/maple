@@ -853,6 +853,7 @@
         <div class="nav-group-title">챌린저스 시즌5</div>
         <button class="side-item" data-go="rewards"><span>포인트 · 보상</span><span class="side-tag" id="sideTierTag">시뮬</span></button>
         <button class="side-item" data-go="weekly"><span>주차별 육성</span><span class="side-tag" id="sideWeekTag">1주</span></button>
+        <button class="side-item" data-go="chalgear"><span>도전자 장비 · 문장</span><span class="side-tag" id="sideChalTag">0단계</span></button>
         <button class="side-item" data-go="plan"><span>실행 계획</span><span class="side-tag" id="sideRouteTag">루트A</span></button>
         <button class="side-item" data-jump-char="새루에"><span>새루에</span><span class="side-tag">챌린저스3</span></button>
         <button class="side-item" data-go="spec" data-sub="roadmap"><span>직변 투자 기준</span></button>
@@ -1262,6 +1263,7 @@
 
         <!-- PAGE 4: 캐릭터 상세 / 목록 / 비교 -->
         <section class="page" id="page-gear"><div id="gearRoot"></div></section>
+        <section class="page" id="page-chalgear"><div id="chalGearRoot"></div></section>
 
         <section class="page" id="page-roster">
           <div id="rosterContent"></div>
@@ -2119,7 +2121,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
         const def = defaultState();
         return {
           ...def, ...parsed,
-          activePage: ["home","plan","weekly","spec","roster","boss","rewards","rules","gear"].includes(parsed.activePage) ? parsed.activePage : "home",
+          activePage: ["home","plan","weekly","spec","roster","boss","rewards","rules","gear","chalgear"].includes(parsed.activePage) ? parsed.activePage : "home",
           cfg: { ...def.cfg, ...(parsed.cfg || {}) },
           bossSel: { ...def.bossSel, ...(parsed.bossSel || {}) },
           weekChecks: { ...(parsed.weekChecks || {}) },
@@ -2241,6 +2243,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       if (pageId === "roster") renderRoster();
       if (pageId === "rewards") renderRewards();
       if (pageId === "gear") renderGear();
+      if (pageId === "chalgear") renderChalGear();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -2883,6 +2886,112 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-15 15:25 KST","source":"Nexon 
       else return;
       saveState(); renderGear();
     });
+
+
+    // 챌린저스 아이템 버닝 PLUS: 도전자의 장비 성장 (공식 이벤트 공지 1446, 12/17 기준)
+    // [단계, 목표 레벨, 1인 격파 보스, 필요 문장 보유량, 성장 내용]
+    const CG_STAGES = [
+      [1, 225, "스우(노멀)", 0, "스타포스 18성 · 무기/방어구 잠재 유니크 · 주문서·추옵 성장"],
+      [2, 250, "루시드(이지)", 0, "무기 에디 유니크 · 방어구 에디 에픽 · 주문서·추옵 성장"],
+      [3, 260, "메이린(노멀)", 250, "무기 잠재 레전드리 · 모자 잠재 레전드리 (쿨감 2초 + 주스탯 1줄 / 주스탯 2줄 선택)"],
+      [4, 265, "윌(노멀)", 1000, "신발·망토·장갑 19성"],
+      [5, 265, "듄켈(노멀)", 1750, "상의·하의·모자·어깨 19성"],
+      [6, 270, "데미안(하드)", 2500, "신발·망토·장갑 20성"],
+      [7, 270, "진 힐라(노멀)", 3250, "상의·하의·모자·어깨 20성"],
+      [8, 275, "가엔슬(카오스)", 4000, "신발·망토·장갑 21성"],
+      [9, 275, "더스크(카오스)", 5000, "상의·하의·모자·어깨 21성"],
+      [10, 280, "힐데(노멀)", 6500, "방어구 22성"]
+    ];
+    // 보스 1회 처치 미션 (캐릭터당 1번만)
+    const CG_ONCE = [["루시드(이지)", 50], ["윌(이지)", 50], ["스우(노멀)", 50], ["데미안(노멀)", 50], ["가엔슬(노멀)", 50], ["메이린(노멀)", 50],
+      ["루시드(노멀)", 100], ["윌(노멀)", 100], ["더스크(노멀)", 150], ["듄켈(노멀)", 150], ["스우(하드)", 150], ["데미안(하드)", 150],
+      ["진 힐라(노멀)", 175], ["루시드(하드)", 175], ["윌(하드)", 175], ["가엔슬(카오스)", 175],
+      ["힐데(노멀)", 200], ["듄켈(하드)", 200], ["진 힐라(하드)", 200], ["더스크(카오스)", 200]];
+    // 주간 보스 처치 미션 (매주 목요일 초기화)
+    const CG_WEEKLY = [["세렌(노멀)", 50], ["힐데(노멀)", 50], ["대적자(이지)", 50], ["칼로스(이지)", 50]];
+    const CG_HUNT = 100, CG_HUNT_MAX = 5; // 레벨 ±20 몬스터 2,000마리당 100개, 주 5회
+    const CG_END = new Date(2027, 2, 18); // 3/17 23:59 성장 마감
+    console.assert(CG_ONCE.reduce((a, b) => a + b[1], 0) === 2775 && CG_STAGES[9][3] === 6500, "도전자 장비 데이터 확인");
+
+    function chalGearState() {
+      return (state.chalGear ||= { have: 0, done: {}, once: {}, wk: {}, hunt: CG_HUNT_MAX, weeks: null });
+    }
+    function renderChalGear() {
+      const root = document.getElementById("chalGearRoot");
+      if (!root) return;
+      const g = chalGearState();
+      const weeksLeft = Math.max(0, Math.ceil((CG_END - new Date()) / (7 * 864e5)));
+      const weeks = g.weeks ?? weeksLeft;
+      const have = Math.max(0, Number(g.have) || 0);
+      const onceSum = CG_ONCE.reduce((a, [n, v]) => a + (g.once[n] ? v : 0), 0);
+      const perWeek = Math.min(CG_HUNT_MAX, Math.max(0, Number(g.hunt) || 0)) * CG_HUNT + CG_WEEKLY.reduce((a, [n, v]) => a + (g.wk[n] ? v : 0), 0);
+      const total = have + onceSum + perWeek * weeks;
+      // 이번 주에 1회 보스를 다 잡는다고 보고, 몇 주 차에 각 단계 문장을 채우는지
+      const weekFor = need => { const base = have + onceSum; if (base >= need) return 0; if (!perWeek) return null; return Math.ceil((need - base) / perWeek); };
+      const doneCnt = CG_STAGES.filter(st => g.done[st[0]]).length;
+      const next = CG_STAGES.find(st => !g.done[st[0]]);
+      const reach = [...CG_STAGES].reverse().find(st => total >= st[3]);
+      const tag = document.getElementById("sideChalTag"); if (tag) tag.textContent = doneCnt + "단계";
+      const chk = (attr, key, on) => `<input type="checkbox" ${attr}="${esc(key)}" ${on ? "checked" : ""} aria-label="${esc(key)}" />`;
+
+      root.innerHTML = `
+        <div class="page-head"><div>
+          <h1 class="page-title">도전자 장비 · 도전의 문장</h1>
+          <p class="page-sub">아이템 버닝 PLUS 공식 공지 기준 · 성장 마감 3/17(수) 23:59 · 장비는 5/26까지 사용</p>
+        </div></div>
+
+        <div class="card card-pad" style="margin-bottom:22px;">
+          <div style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:baseline;">
+            <strong style="font-size:15px;">${doneCnt}/10단계 완료${next ? ` · 다음 ${next[0]}단계: Lv.${next[1]} + ${esc(next[2])} 1인 격파 + 문장 ${fmtNum(next[3])}개` : " · 전부 완료"}</strong>
+            <span class="num" style="font-size:15px;">예상 문장 <strong>${fmtNum(total)}개</strong></span>
+          </div>
+          <p class="t-2" style="font-size:13px; margin-top:8px;">지금 ${fmtNum(have)} + 1회 보스 ${fmtNum(onceSum)} + 주당 ${fmtNum(perWeek)} × ${weeks}주 → 문장만 보면 <strong>${reach ? reach[0] + "단계" : "-"}</strong>까지 가능해요. 레벨과 보스 1인 격파 조건은 따로 채워야 해요.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">성장 단계</span><span class="sec-sub">문장은 쓰는 게 아니라 '보유량'만 넘기면 돼요</span></div>
+          <div class="card" style="overflow-x:auto;"><table>
+            <thead><tr><th style="width:44px;">완료</th><th>단계</th><th class="r">레벨</th><th>1인 격파</th><th class="r">문장 보유</th><th>문장 채우는 시점</th><th>성장 내용</th></tr></thead>
+            <tbody>${CG_STAGES.map(([n, lv, boss, need, desc]) => { const w = weekFor(need);
+              return `<tr class="${g.done[n] ? "gear-picked" : ""}"><td class="c">${chk("data-cgdone", n, g.done[n])}</td><td><strong>${n}단계</strong></td><td class="r num">${lv}</td><td>${esc(boss)}</td><td class="r num">${need ? fmtNum(need) : "-"}</td>
+              <td class="${w == null || w > weeks ? "t-warn" : ""}" style="font-size:12.5px;">${need === 0 || w === 0 ? "이미 충분" : w == null ? "주간 수급 0" : w + "주 뒤" + (w > weeks ? " (마감 넘김)" : "")}</td><td style="font-size:12.5px;">${esc(desc)}</td></tr>`; }).join("")}</tbody>
+          </table></div>
+          <p class="t-3" style="font-size:12px; margin-top:8px;">상위 난이도 같은 보스를 1인 격파해도 인정돼요. 다음 단계 미션을 미리 깨도 되고, 연습 모드 처치도 인정돼요(페이즈별 연습 제외). 직업 변경 후엔 다음 단계 완료 때 또는 '?' 버튼 / 메이플 운영자 NPC로 같은 단계 장비를 다시 받아요.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">문장 계산</span><span class="sec-sub">체크한 만큼 잡으면 얼마나 모이는지</span></div>
+          <div class="card card-pad">
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="form-row"><label>지금 보유량</label><input type="number" min="0" data-cgnum="have" value="${have}" /><span class="t-3" style="font-size:11.5px;">아이템 버닝 PLUS 창에 보이는 값</span></div>
+              <div class="form-row"><label>주간 사냥 미션 (0~5회)</label><input type="number" min="0" max="5" data-cgnum="hunt" value="${esc(g.hunt)}" /><span class="t-3" style="font-size:11.5px;">±20레벨 몬스터 2,000마리당 100개, 주 최대 500</span></div>
+              <div class="form-row"><label>남은 주 수</label><input type="number" min="0" max="13" data-cgnum="weeks" value="${weeks}" /><span class="t-3" style="font-size:11.5px;">비우면 마감까지 ${weeksLeft}주</span></div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px;">
+              <div>
+                <div style="font-weight:600; margin-bottom:6px;">주간 보스 (매주 각 50)</div>
+                ${CG_WEEKLY.map(([n, v]) => `<label style="display:flex; gap:8px; align-items:center; padding:3px 0; font-size:13px;">${chk("data-cgwk", n, g.wk[n])}${esc(n)} <span class="t-3 num">+${v}</span></label>`).join("")}
+                <p class="t-3" style="font-size:12px; margin-top:8px;">주당 최대 사냥 500 + 보스 200 = 700</p>
+              </div>
+              <div>
+                <div style="font-weight:600; margin-bottom:6px;">보스 1회 처치 (앞으로 잡을 것만 체크, 합 ${fmtNum(onceSum)}/2,775)</div>
+                <div style="columns:2; column-gap:14px;">${CG_ONCE.map(([n, v]) => `<label style="display:flex; gap:8px; align-items:center; padding:3px 0; font-size:13px; break-inside:avoid;">${chk("data-cgonce", n, g.once[n])}${esc(n)} <span class="t-3 num">+${v}</span></label>`).join("")}</div>
+              </div>
+            </div>
+            <p class="t-3" style="font-size:12px; margin-top:12px;">이미 잡은 1회 보스는 보유량에 들어 있으니 체크하지 마세요. 못 채운 사냥 미션은 패스(100개당 1,000 메이플포인트)로 메울 수 있지만, 지난 주에 못 한 횟수만큼만 돼요. 메이린(노멀) 1인 격파는 짙은 솔 에르다의 기운 1 + 솔 에르다 조각 15도 줘요.</p>
+          </div>
+        </div>`;
+    }
+    document.getElementById("chalGearRoot").addEventListener("change", e => {
+      const g = chalGearState(), d = e.target.dataset;
+      if (d.cgdone) g.done[d.cgdone] = e.target.checked;
+      else if (d.cgonce) g.once[d.cgonce] = e.target.checked;
+      else if (d.cgwk) g.wk[d.cgwk] = e.target.checked;
+      else if (d.cgnum) { const v = e.target.value === "" ? null : Math.max(0, Number(e.target.value) || 0); g[d.cgnum] = d.cgnum === "weeks" ? v : (v ?? 0); }
+      else return;
+      saveState(); renderChalGear();
+    });
+    renderChalGear(); // 사이드바 단계 태그 초기화
 
     // 캐릭터별 스펙업 메모 (입력 중 재렌더하면 커서가 튀므로 저장만)
     document.addEventListener("input", e => {
