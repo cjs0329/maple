@@ -844,6 +844,7 @@
         <div class="nav-group-title">본섭</div>
         <button class="side-item" data-go="roster"><span>내 캐릭터</span><span class="side-tag">API</span></button>
         <button class="side-item" data-go="spec" data-sub="rec"><span>다음 스펙업 추천</span><span class="side-tag">TOP5</span></button>
+        <button class="side-item" data-go="mainlete"><span>레테의잔 스펙업</span><span class="side-tag">12/31</span></button>
         <button class="side-item" data-go="gear"><span>장신구 · 보조 비교</span></button>
         <button class="side-item" data-go="spec" data-sub="ucham"><span>유니온 챔피언</span></button>
         <button class="side-item" data-go="spec" data-sub="bossguide"><span>보스별 스펙 기준</span></button>
@@ -1277,6 +1278,63 @@
         <section class="page" id="page-gear"><div id="gearRoot"></div></section>
         <section class="page" id="page-chalgear"><div id="chalGearRoot"></div></section>
         <section class="page" id="page-saerue"><div id="saerueRoot"></div></section>
+        <section class="page" id="page-mainlete">
+          <div class="page-head"><div>
+            <h1 class="page-title">레테의잔 스펙업 (본캐)</h1>
+            <p class="page-sub">12/31 maplescouter 기준 · 레테 Lv.287 · 전투력 1억 4,339만 · 환산 59,914 · 헥사환산 51,845 · 목표 6.5만 · 가격 미반영(본섭 시세 조회 전)</p>
+          </div></div>
+          <div class="banner ok" style="margin-bottom:18px;">
+            <strong>사이트 1단위 = 최종뎀:</strong> 마력 1% 0.44% · 크뎀 1% 0.376% · 올스탯 1% 0.113% · 보공 1% 0.107% · INT 1% 0.101% · 방무 1% 0.069% · 마력 1 0.031% · INT 1 0.0092%. 마력 1% ≈ INT 4.4% — 무보엠 마력 줄이 장신구 INT 줄보다 4배 이상 값어치예요.
+          </div>
+          <div class="banner" style="margin-bottom:18px;"><strong>크확 98%:</strong> 보스 크확이 2% 모자라요(사이트 경고). 보조 에디 크확 9% 줄은 지우면 안 되고, 어빌·유니온·링크 같은 싼 곳에서 2%를 먼저 채우는 게 좋아요.</div>
+
+          <div class="section">
+            <div class="sec-head"><span class="sec-title">1. 잠재 — 죽은 줄 바꾸기</span><span class="sec-sub">지금 줄 → 바꿀 줄 · 최종뎀은 위 1단위 값으로 계산</span></div>
+            <div class="card"><table>
+              <thead><tr><th>#</th><th>부위</th><th>지금 (죽은 줄)</th><th>목표</th><th class="r">최종뎀</th><th>메모</th></tr></thead>
+              <tbody>
+                <tr><td class="num">1</td><td>장갑 윗잠</td><td>크뎀8 / <strong>LUK12 / DEX9</strong></td><td>크뎀 2줄 → 3줄</td><td class="r num"><strong>+3.0% / +6.0%</strong></td><td class="t-2">줄 2개가 통째로 죽어 있어서 효율 최고</td></tr>
+                <tr><td class="num">2</td><td>미트라 윗잠</td><td><strong>LUK12</strong> / 마9 / 마9 (18%)</td><td>마력 21%+ → 27~30%</td><td class="r num"><strong>+1.3% ~ +5.3%</strong></td><td class="t-2">메멘토 골드 큐브는 마깃안보다 여기. LUK 줄이 마력 12%면 30%</td></tr>
+                <tr><td class="num">3</td><td>보조 윗잠</td><td>보공35 / <strong>40% 무시(5%확률)</strong> / 마9</td><td>마9 → 보공·마·마</td><td class="r num"><strong>+4.0%</strong></td><td class="t-2">블랙 보조 교환불가 → 직접 큐브</td></tr>
+                <tr><td class="num">4</td><td>보조 에디</td><td>마12 / 크확9 / <strong>MP8</strong></td><td>MP 줄 → 마력 9%+</td><td class="r num"><strong>+4.0%</strong></td><td class="t-2">크확 9% 줄은 크확 100 채울 때까지 유지</td></tr>
+                <tr><td class="num">5</td><td>무기 에디</td><td>U 마9 / 마6 / <strong>DEX6</strong></td><td>유니크 3줄 21% 또는 레전 2줄 21%+</td><td class="r num">+2.6%</td><td class="t-2">사이트 평균 19.5%</td></tr>
+                <tr><td class="num">6</td><td>모자 · 상의 · 어깨 · 심장</td><td>LUK10 · MP10×2 · MP10 · STR12</td><td>각 INT 12~13% 줄</td><td class="r num">줄당 +1.2~1.3%</td><td class="t-2">모자 쿨감 2초 줄은 유지</td></tr>
+                <tr><td class="num">7</td><td>눈 (마깃안)</td><td>MP소모 / 올6 / INT9 (15%)</td><td>INT 21%+</td><td class="r num">+0.6%</td><td class="t-2">미트라 대비 1/2~1/8 → 뒤로</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div class="section">
+            <div class="sec-head"><span class="sec-title">2. 스타포스 · 교체</span><span class="sec-sub">사이트 스펙업 루트 (6.4~6.6만 레테 평균 대비 환산 %)</span></div>
+            <div class="card"><table>
+              <thead><tr><th>부위</th><th>작업</th><th class="r">환산</th><th>사이트 비교 (내 값 / 평균)</th></tr></thead>
+              <tbody>
+                <tr><td>상의</td><td>에테르넬 12 → 17성</td><td class="r num">+2.29%</td><td class="t-2">추옵 131/151급, 윗잠 13/19.8%</td></tr>
+                <tr><td>모자</td><td>에테르넬 16 → 17성</td><td class="r num">+2.33%</td><td class="t-2">추옵 135/153급, 윗잠 주스탯 1.4/10.7% (LUK 줄)</td></tr>
+                <tr><td>하의</td><td>에테르넬 12 → 17성</td><td class="r num">+1.49%</td><td class="t-2">추옵 126/151급</td></tr>
+                <tr><td>반지4</td><td>이터널 플레임 링 → 어센던트 펄스 링</td><td class="r num">+1.20%</td><td class="t-2">평균 19성 · 메획 20%는 사냥 프리셋으로</td></tr>
+                <tr><td>망토</td><td>추옵 · 에디</td><td class="r num">+1.28%</td><td class="t-2">추옵 106/136급, 에디 2.8/5.1%</td></tr>
+                <tr><td>눈</td><td>마깃안 17 → 18성</td><td class="r num">+0.74%</td><td class="t-2">윗잠 15.9/18.5%</td></tr>
+                <tr><td>어깨</td><td>에테르넬 12 → 16성+</td><td class="r num">+0.45%</td><td class="t-2">에디 2.4/5.2%</td></tr>
+                <tr><td>펜던트1</td><td>매커네이터 14성 → 도미네이터</td><td class="r num">+0.17%</td><td class="t-2">평균 16성</td></tr>
+              </tbody>
+            </table></div>
+            <p class="t-3" style="font-size:12px; margin-top:8px;">환산 +1% ≈ 최종뎀 +0.97%. 사이트 값은 "평균까지 올렸을 때"라 잠재·추옵이 섞여 있어요. 본섭 메소 가격이 없어서 1%당 비용 순서는 아직 못 매겼어요 — 시세 조회 후 추가.</p>
+          </div>
+
+          <div class="section">
+            <div class="sec-head"><span class="sec-title">3. 헥사 · 심볼</span><span class="sec-sub">솔 에르다 · 일퀘</span></div>
+            <div class="card"><table>
+              <thead><tr><th>항목</th><th>지금</th><th>메모</th></tr></thead>
+              <tbody>
+                <tr><td>강화 코어</td><td>임프린트·펠스톰·템플러 19 · 바르가르·램페이지 17 · 임펠/팩트 9 · 보이드 오리진 3</td><td class="t-2">마스터리 6종 Lv.1 · 바르가르 트라이던트 0</td></tr>
+                <tr><td>스탯 코어</td><td>I 보뎀3/주10/마7 · II 크뎀5/주5/마10 · III 주4/크뎀6/보뎀10</td><td class="t-2">-</td></tr>
+                <tr><td>어센틱 심볼</td><td>세르니움 8 · 아르크스 7 · 오디움 6 · 도원경 6 · 아르테리아 5 · 카르시온 5</td><td class="t-2">AUT 410 · 아케인 6종은 20 만렙</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <p class="t-3" style="font-size:12px;">원자료: maple/07_main_lete_1231.md · 효율은 사이트 표시값을 단위로 나눈 근사치예요.</p>
+        </section>
 
         <section class="page" id="page-roster">
           <div id="rosterContent"></div>
