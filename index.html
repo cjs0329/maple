@@ -2875,6 +2875,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
       ["화이트 에디 30 (마스터)", "무기 2줄 미만이면 무기, 아니면 엠블렘", ""],
       ["블랙 30 (마스터)", "제네 무기 윗잠", "엠블렘 레전 3줄 0.9% · 보조는 직변 후 못 씀"],
       ["환생의 불꽃", "데브펜 → 도미", "귀 · 눈 · 얼굴 · 벨트는 교체 후보라 보류, 무기는 해방으로 교체"],
+      ["17성권 1장 · 18성권 3장(마스터)", "0성 INT 21%+ 매물(마이링 · 루컨마)에", "옵션 매물은 대부분 0성이라 성권 바르면 18성 완성품이 깡통 18성보다 싸요. 레벨 제한 확인"],
       ["어빌리티", "명성 남을 때", "1줄 재사용 20 고정, 3줄 DEX 19 → 보공 · 상추뎀"]
     ];
     // 무보엠 큐브 기댓값 (메수라이브, 확률 2026-06-30 기준, 메소 비용은 본섭 재설정가). matk = 마력% 증가 범위
@@ -2888,6 +2889,32 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
       { part: "엠블렘", work: "에디 화이트", goal: "레전 3줄", p: "30개 0.36%", cost: "7,365억", matk: [24, 30] },
       { part: "엠블렘", work: "윗잠 블랙", goal: "레전 3줄", p: "30개 0.9%", cost: "1,488억", matk: [9, 15] },
       { part: "보조", work: "아무것도 안 함", goal: "비숍 직변 후 못 씀", p: "-", cost: "-", matk: null }
+    ];
+    // 옥션 12/30 20:43~21:06, 관세 포함(억). int21 = 윗잠 INT 21%+ 최저가(성 무관, star=그 매물 성). eff = 환산 효율(SAERUE_BUY_1230 과 같은 값)
+    const SAERUE_MARKET_1230 = [
+      { item: "마이스터 링", s17: 4.7, s18: 9.7, int21: 7.7, star: 0, eff: 2.25 },
+      { item: "루즈 컨트롤 머신 마크", s17: 24.2, s18: 40.7, int21: 30.8, star: 0, eff: 5.25 },
+      { item: "커맨더 포스 이어링", s17: 44.0, s18: 60.0, int21: 27.5, star: 0, eff: 4.54, note: "0성 200제라 성권 못 쓰면 강화비 큼" },
+      { item: "몽환의 벨트", s17: 66.0, s18: 96.8, int21: 63.3, star: 0, eff: 4.35 },
+      { item: "마력이 깃든 안대", s17: 55.0, s18: 67.2, int21: 58.7, star: 0, eff: 4.14 },
+      { item: "거대한 공포", s17: 74.0, s18: 99.0, int21: 63.0, star: 0, eff: 4.32 },
+      { item: "고통의 근원", s17: 68.1, s18: 93.5, int21: 79.2, star: 0 },
+      { item: "가디언 엔젤 링", s17: 5.8, s18: 13.8, int21: 10.5, star: 0 },
+      { item: "실버블라썸 링", s17: null, s18: null, int21: 9.8, star: 0, note: "매물 11개" },
+      { item: "고귀한 이피아의 반지", s17: null, s18: null, int21: 11.0, star: 11, note: "매물 7개" },
+      { item: "블랙빈 마크", s17: 9.7, s18: 15.4, int21: 23.1, star: 0 },
+      { item: "파풀라투스 마크", s17: 13.9, s18: 19.8, int21: 18.2, star: 0, note: "보유 중(18성 유닉)" },
+      { item: "트와일라이트 마크", s17: 4.3, s18: 10.5, int21: 11.9, star: 0, note: "보유 중" },
+      { item: "데아 시두스 이어링", s17: 2.4, s18: 3.9, int21: 12.2, star: 17, note: "보유 중" },
+      { item: "에스텔라 이어링", s17: 6.8, s18: 15.9, int21: 12.6, star: 0 },
+      { item: "도미네이터 펜던트", s17: 16.5, s18: 28.1, int21: 27.5, star: 0, note: "보유 중(18성 레전)" },
+      { item: "데이브레이크 펜던트", s17: 4.7, s18: 9.7, int21: 9.6, star: 0, note: "보유 중" },
+      { item: "골든 클로버 벨트", s17: 4.2, s18: 9.9, int21: 12.8, star: 0, note: "보유 중" }
+    ];
+    const SAERUE_OTHER_1230 = [
+      ["컴플리트 언더컨트롤", "옵션 무관 162.4 · 18성 259.1 · INT 21%+ 215.4", "지금 효율(심장 0.11%)로는 안 삼"],
+      ["이볼빙 녹스 마법깃펜", "유니크 보공30+마9 20.8 · 레전 마력 21%+ 42.8", "보유품(14억 구매)과 같은 급 · 직변 후 못 씀"],
+      ["미트라의 분노: 마법사", "레전 마력 21%+ 67.2 (유니크 21%+ 66.0)", "보유품이 이미 레전 마력 21% · 에디만 남음"]
     ];
     // 구매 후보 완성품 적정가 = 깡통가 + 목표 옵션까지 큐브 기대 비용. 계산기 결과 오면 채움: { item, goal, cube: 억 }
     const SAERUE_FINISHED = [];
@@ -2949,7 +2976,24 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
         </div>
 
         <div class="section">
-          <div class="sec-head"><span class="sec-title">4. 옵션 붙은 완성품 적정가</span><span class="sec-sub">적정가 = 깡통 최저가 + 목표 옵션까지 큐브 기대 비용</span></div>
+          <div class="sec-head"><span class="sec-title">4. 옵션 매물 시세 · 성권 활용</span><span class="sec-sub">옥션 12/30 20:43~21:06 · 관세 포함 · INT 21%+ 는 성 무관 최저가</span></div>
+          <div class="card" style="margin-bottom:10px;">
+            <table>
+              <thead><tr><th>아이템</th><th class="r">17성 깡통</th><th class="r">18성 깡통</th><th class="r">INT 21%+ (성)</th><th class="r">적정 상한</th><th>INT 21%+ 판정</th><th>메모</th></tr></thead>
+              <tbody>${SAERUE_MARKET_1230.map(m => {
+                const good = m.eff ? m.eff * GOOD : null, fair = m.eff ? m.eff * FAIR : null;
+                const v = !m.eff ? '<span class="t-3">-</span>' : m.int21 <= good ? '<span class="tag value">바로 사</span>' : m.int21 <= fair ? '<span class="tag">살 만함</span>' : `<span class="t-danger">비쌈 (${(m.int21 - fair).toFixed(1)}억 초과)</span>`;
+                return `<tr><td><strong>${m.item}</strong></td><td class="r num">${m.s17 ?? "-"}</td><td class="r num">${m.s18 ?? "-"}</td><td class="r num"><strong>${m.int21}</strong> <span class="t-3">(${m.star}성)</span></td><td class="r num">${fair ? fair.toFixed(1) + "억" : "-"}</td><td>${v}</td><td class="t-2">${m.note || (m.star === 0 && m.int21 < (m.s18 ?? 0) ? "옵션 0성이 18성 깡통보다 쌈 → 성권 후보" : "")}</td></tr>`;
+              }).join("")}</tbody>
+            </table>
+          </div>
+          <div class="card" style="margin-bottom:10px;">
+            <table>
+              <thead><tr><th>심장 · 보조 · 엠블렘</th><th>시세(억)</th><th>판단</th></tr></thead>
+              <tbody>${SAERUE_OTHER_1230.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td>${b}</td><td class="t-2">${c}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+          <p class="t-3" style="font-size:12px; margin:0 0 14px;">판정은 0성 옵션 매물 가격만으로 한 거라, 성권이 없으면 스타포스 비용을 더해서 보세요. 17성권은 160제 이하, 18성권 레벨 제한은 확인 못 했어요. 올스탯% 줄 매물은 INT 필터에 안 잡혀서 더 싼 실사용 매물이 있을 수 있어요.</p>
           ${SAERUE_FINISHED.length ? `<div class="card"><table>
             <thead><tr><th>아이템</th><th>목표 옵션</th><th class="r">깡통(억)</th><th class="r">큐브 기대(억)</th><th class="r">완성품 적정가</th><th class="r">환산 기준 상한</th></tr></thead>
             <tbody>${finRows}</tbody></table></div>
