@@ -2845,6 +2845,8 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
             </div>
           </div>`).join("")}
 
+        ${who === "새루에" ? saeruePlanHtml() : ""}
+
         ${subWeaponCompareHtml(who)}
 
         <div class="section">
@@ -2853,6 +2855,44 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
         </div>
         <p class="t-3" style="font-size:12px;">환산 = 올스탯 + 공마 × 4 (대략). 세트 효과는 체크한 장신구 기준이에요.</p>
       `;
+    }
+    // 새루에 12/30 스냅샷: 환산(maplescouter 목표 5만 효율) + 옥션 최저가(타월드 관세 10% 포함) + 메수라이브 기댓값. 갱신은 maple/06_saerue_specup_1230.md 와 같이.
+    const SAERUE_BUY_1230 = [
+      { slot: "반지3", from: "이터널 플레임 링", to: "마이스터 링 18성", price: 9.7, eff: 2.25, note: "효율은 반지4 칸 값(이터널 칸은 더 높을 것) · 깡통이라 잠재 따로" },
+      { slot: "얼굴", from: "트와일라이트 마크", to: "루즈 컨트롤 머신 마크 18성", price: 40.7, eff: 5.25, note: "여명 2셋 깨짐 · 커포와 칠흑 2셋" },
+      { slot: "귀", from: "데아 시두스", to: "커맨더 포스 이어링 17성", price: 44.0, eff: 4.54, note: "보장 7→6셋 · 18성은 60억" },
+      { slot: "벨트", from: "골든 클로버", to: "몽환의 벨트 17성", price: 66.0, eff: 4.35, note: "보장 셋 감소" },
+      { slot: "눈", from: "파풀라투스 18성", to: "마력이 깃든 안대 18성", price: 67.2, eff: 4.14, note: "보장 셋 감소" },
+      { slot: "반지3", from: "이터널 플레임 링", to: "거대한 공포 17성", price: 74.0, eff: 4.32, note: "마이링이랑 같은 칸" }
+    ];
+    const SAERUE_FREE_1230 = [
+      ["헥사 조각 2,440개", "지금", "오리진 1 · 오버로드 0. 직변하면 환급돼서 손해 없음"],
+      ["에디 유니크 주문서", "해방 후 제네 무기", "에디 빈칸이면 무기. 기존 무기 에디가 넘어오면 엠블렘(등급업 = 화이트 평균 40개 절약)"],
+      ["화이트 에디 30 (다이아)", "보관 → 제네 무기", "유니크 무기 2줄 22.7% vs 에픽 엠블렘 6.1%"],
+      ["화이트 에디 30 (마스터)", "무기 2줄 미만이면 무기, 아니면 엠블렘", ""],
+      ["블랙 30 (마스터)", "제네 무기 윗잠", "엠블렘 레전 3줄 0.9% · 보조는 직변 후 못 씀"],
+      ["환생의 불꽃", "데브펜 → 도미", "귀 · 눈 · 얼굴 · 벨트는 교체 후보라 보류, 무기는 해방으로 교체"],
+      ["어빌리티", "명성 남을 때", "1줄 재사용 20 고정, 3줄 DEX 19 → 보공 · 상추뎀"]
+    ];
+    function saeruePlanHtml() {
+      const buy = SAERUE_BUY_1230.map(r => ({ ...r, per: r.eff / r.price })).sort((a, b) => b.per - a.per);
+      return `
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">새루에 다음 스펙업</span><span class="sec-sub">12/30 기준 · 환산 45,573 · 전투력 8,739만</span></div>
+          <div class="card" style="margin-bottom:14px;">
+            <table>
+              <thead><tr><th>재화 · 작업</th><th>어디에</th><th>근거</th></tr></thead>
+              <tbody>${SAERUE_FREE_1230.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td>${b}</td><td class="t-2">${c}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+          <div class="card">
+            <table>
+              <thead><tr><th>부위</th><th>지금 → 살 것</th><th class="r">최저가(억)</th><th class="r">환산 효율</th><th class="r">1억당</th><th>비고</th></tr></thead>
+              <tbody>${buy.map(r => `<tr><td>${r.slot}</td><td>${r.from} → <strong>${r.to}</strong></td><td class="r num">${r.price}</td><td class="r num">+${r.eff}%</td><td class="r num"><strong>${r.per.toFixed(3)}%</strong></td><td class="t-2">${r.note}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+          <p class="t-3" style="font-size:12px; margin-top:8px;">가격은 잠재 없는 깡통 최저가라 INT 옵션 붙은 매물은 더 비싸요. 효율은 환산 사이트의 표본 평균 옵션 기준이고 세트 변화가 들어갔는지는 확인 못 했어요.</p>
+        </div>`;
     }
     // 보조무기 잠재 한 줄이 최종 데미지를 몇 % 올리는지 (공%, 보공%, 방무%)
     function subFinalDmg(base, line) {
