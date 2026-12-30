@@ -2919,6 +2919,16 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
       ["미트라의 분노: 마법사", "레전 마력 21%+ 67.2 (유니크 21%+ 66.0)", "보유품이 이미 레전 마력 21% · 에디만 남음"]
     ];
     // 구매 후보 완성품 적정가 = 깡통가 + 목표 옵션까지 큐브 기대 비용. 계산기 결과 오면 채움: { item, goal, cube: 억 }
+    // 예쁜템(18성 · 레전 INT 30%, 칠흑은 27%+) 구매 순서. eff = 환산 사이트 효율 + 표본(INT 21%) 대비 추가 INT%×12 (1% ≈ 환산 0.026%)
+    // a = 0성 레전 매물 + 성권, b = 18성 완성품. 예산·관세는 안 따짐(12/30 사용자 결정)
+    const SAERUE_PRETTY_1230 = [
+      { slot: "얼굴", item: "루즈 컨트롤 머신 마크", opt: "레전 INT 30%", a: 69.3, b: 94.6, eff: 5.25 + 9 * 0.026, scroll: "18성권 (160제)" },
+      { slot: "귀", item: "커맨더 포스 이어링", opt: "레전 INT 30%", a: 73.0, b: 120.9, eff: 4.54 + 9 * 0.026, scroll: "18성권 (레벨 확인)" },
+      { slot: "반지3", item: "마이스터 링", opt: "레전 INT 30%", a: 40.5, b: 48.4, eff: 2.25 + 9 * 0.026, scroll: "17성권 (140제)" },
+      { slot: "눈", item: "마력이 깃든 안대", opt: "레전 INT 27%", a: 78.0, b: 103.9, eff: 4.14 + 6 * 0.026, scroll: "18성권 (160제)" },
+      { slot: "벨트", item: "몽환의 벨트", opt: "레전 INT 27%", a: 85.0, b: 147.0, eff: 4.35 + 6 * 0.026, scroll: "200제 · 성권 남으면" },
+      { slot: "반지3", item: "거대한 공포", opt: "레전 INT 27%", a: 92.4, b: 138.1, eff: 4.32 + 6 * 0.026, scroll: "마이링과 같은 칸 · 마이링 다음 단계" }
+    ];
     // 전 부위 작업 (메수라이브 12/30, all_actions.csv). eff = 환산 상승 %, 마력% 줄은 EFF_PER_MATK 로 보정한 값
     const SAERUE_ACTIONS_1230 = [
       { part: "반지", work: "마이링 INT 21%+ 0성 구매 + 성권", goal: "18성 완성", p: "매물 668개", cost: 7.7, eff: 2.25, note: "성권 필요" },
@@ -2956,6 +2966,17 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
         </div>
         <div class="banner ok" style="margin-bottom:18px;">
           <strong>최종뎀 환산 기준:</strong> 환산 +1% ≈ 최종뎀 +${DMG_PER_EFF}% · 마력 +1% ≈ 최종뎀 +${(EFF_PER_MATK * DMG_PER_EFF).toFixed(2)}% (환산 사이트의 보조·엠블렘 효율에서 역산한 값이라 대략이에요)
+        </div>
+
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">예쁜템 구매 순서</span><span class="sec-sub">18성 · 레전 INT 30%(칠흑 27%+) · 효율 순 · 예산·관세 무시</span></div>
+          <div class="card">
+            <table>
+              <thead><tr><th>#</th><th>부위</th><th>아이템</th><th>옵션</th><th class="r">0성 + 성권</th><th class="r">18성 완성품</th><th class="r">환산</th><th class="r">최종뎀</th><th class="r">1%당(성권)</th><th class="r">1%당(완성품)</th><th>성권</th></tr></thead>
+              <tbody>${SAERUE_PRETTY_1230.map(r => ({ ...r, pa: r.a / r.eff, pb: r.b / r.eff })).sort((x, y) => x.pa - y.pa).map((r, i) => `<tr><td class="num">${i + 1}</td><td>${r.slot}</td><td><strong>${r.item}</strong></td><td>${r.opt}</td><td class="r num">${r.a}억</td><td class="r num">${r.b}억</td><td class="r num">+${r.eff.toFixed(2)}%</td><td class="r num">+${fd(r.eff)}%</td><td class="r num"><strong>${r.pa.toFixed(1)}억</strong></td><td class="r num">${r.pb.toFixed(1)}억</td><td class="t-2">${r.scroll}</td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+          <p class="t-3" style="font-size:12px; margin-top:8px;">성권은 17성권 1장 + 18성권 3장(마스터)이라 앞에서 4개까지만 "0성 + 성권", 그 뒤는 18성 완성품 가격으로 보세요. 중간에 낀 공짜 작업(헥사 조각, 해방 후 제네 무기 에디 1%당 15.9억)은 아래 표 순서대로 같이. 루컨마 + 커포를 맞추면 칠흑 2셋(올스탯 10 · 마력 10 · 보공 10%)이 더 붙어요. 가격은 12/30 최저가(관세 포함)예요.</p>
         </div>
 
         <div class="section">
