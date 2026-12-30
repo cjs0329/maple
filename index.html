@@ -2863,7 +2863,9 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
       { slot: "귀", from: "데아 시두스", to: "커맨더 포스 이어링 17성", price: 44.0, eff: 4.54, note: "보장 7→6셋 · 18성은 60억" },
       { slot: "벨트", from: "골든 클로버", to: "몽환의 벨트 17성", price: 66.0, eff: 4.35, note: "보장 셋 감소" },
       { slot: "눈", from: "파풀라투스 18성", to: "마력이 깃든 안대 18성", price: 67.2, eff: 4.14, note: "보장 셋 감소" },
-      { slot: "반지3", from: "이터널 플레임 링", to: "거대한 공포 17성", price: 74.0, eff: 4.32, note: "마이링이랑 같은 칸" }
+      { slot: "반지3", from: "이터널 플레임 링", to: "거대한 공포 17성", price: 74.0, eff: 4.32, note: "마이링이랑 같은 칸" },
+      { slot: "포켓", from: "핑크빛 성배", to: "저주받은 청의 마도서", price: null, eff: 2.03, note: "시세 미조회 · 보장 셋 감소" },
+      { slot: "반지2", from: "가디언 엔젤 링", to: "여명의 가디언 엔젤 링 19성", price: null, eff: 1.54, note: "시세 미조회" }
     ];
     const SAERUE_FREE_1230 = [
       ["헥사 조각 2,440개", "지금", "오리진 1 · 오버로드 0. 직변하면 환급돼서 손해 없음"],
@@ -2875,7 +2877,10 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
       ["어빌리티", "명성 남을 때", "1줄 재사용 20 고정, 3줄 DEX 19 → 보공 · 상추뎀"]
     ];
     function saeruePlanHtml() {
-      const buy = SAERUE_BUY_1230.map(r => ({ ...r, per: r.eff / r.price })).sort((a, b) => b.per - a.per);
+      // 기준: 환산 1% = 10억이면 적정, 7.7억(지금 2위 루컨마 수준)이면 바로 구매
+      const FAIR = 10, GOOD = 7.7;
+      const buy = SAERUE_BUY_1230.map(r => ({ ...r, per: r.price ? r.eff / r.price : 0, good: r.eff * GOOD, fair: r.eff * FAIR })).sort((a, b) => b.per - a.per || b.eff - a.eff);
+      const verdict = r => r.price == null ? '<span class="t-3">시세 확인</span>' : r.price <= r.good ? '<span class="tag value">바로 사</span>' : r.price <= r.fair ? '<span class="tag">살 만함</span>' : `<span class="t-danger">비쌈 (${(r.price - r.fair).toFixed(1)}억 초과)</span>`;
       return `
         <div class="section">
           <div class="sec-head"><span class="sec-title">새루에 다음 스펙업</span><span class="sec-sub">12/30 기준 · 환산 45,573 · 전투력 8,739만</span></div>
@@ -2887,11 +2892,11 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
           </div>
           <div class="card">
             <table>
-              <thead><tr><th>부위</th><th>지금 → 살 것</th><th class="r">최저가(억)</th><th class="r">환산 효율</th><th class="r">1억당</th><th>비고</th></tr></thead>
-              <tbody>${buy.map(r => `<tr><td>${r.slot}</td><td>${r.from} → <strong>${r.to}</strong></td><td class="r num">${r.price}</td><td class="r num">+${r.eff}%</td><td class="r num"><strong>${r.per.toFixed(3)}%</strong></td><td class="t-2">${r.note}</td></tr>`).join("")}</tbody>
+              <thead><tr><th>부위</th><th>지금 → 살 것</th><th class="r">최저가(억)</th><th class="r">환산 효율</th><th class="r">1억당</th><th class="r">바로 사 ≤</th><th class="r">적정 ≤</th><th>판정</th><th>비고</th></tr></thead>
+              <tbody>${buy.map(r => `<tr><td>${r.slot}</td><td>${r.from} → <strong>${r.to}</strong></td><td class="r num">${r.price ?? "-"}</td><td class="r num">+${r.eff}%</td><td class="r num"><strong>${r.price ? r.per.toFixed(3) + "%" : "-"}</strong></td><td class="r num">${r.good.toFixed(1)}억</td><td class="r num">${r.fair.toFixed(1)}억</td><td>${verdict(r)}</td><td class="t-2">${r.note}</td></tr>`).join("")}</tbody>
             </table>
           </div>
-          <p class="t-3" style="font-size:12px; margin-top:8px;">가격은 잠재 없는 깡통 최저가라 INT 옵션 붙은 매물은 더 비싸요. 효율은 환산 사이트의 표본 평균 옵션 기준이고 세트 변화가 들어갔는지는 확인 못 했어요.</p>
+          <p class="t-3" style="font-size:12px; margin-top:8px;">구매 기준: 환산 1%에 7.7억 이하면 바로 사(지금 루컨마 수준), 10억 이하면 살 만함. 기준가는 표본 평균 옵션(INT 유닉 2줄 정도) 매물 기준이라, 깡통이면 큐브 값만큼 깎아서 보세요. 최저가는 잠재 없는 깡통 가격이에요. 효율은 환산 사이트의 표본 평균 옵션 기준이고 세트 변화가 들어갔는지는 확인 못 했어요.</p>
         </div>`;
     }
     // 보조무기 잠재 한 줄이 최종 데미지를 몇 % 올리는지 (공%, 보공%, 방무%)
