@@ -856,6 +856,7 @@
         <button class="side-item" data-go="chalgear"><span>도전자 장비 · 문장</span><span class="side-tag" id="sideChalTag">0단계</span></button>
         <button class="side-item" data-go="plan"><span>실행 계획</span><span class="side-tag" id="sideRouteTag">루트A</span></button>
         <button class="side-item" data-jump-char="새루에"><span>새루에</span><span class="side-tag">챌린저스3</span></button>
+        <button class="side-item" data-go="saerue"><span>새루에 스펙업 계산</span><span class="side-tag">12/30</span></button>
         <button class="side-item" data-go="spec" data-sub="roadmap"><span>직변 투자 기준</span></button>
       </div>
 
@@ -1275,6 +1276,7 @@
         <!-- PAGE 4: 캐릭터 상세 / 목록 / 비교 -->
         <section class="page" id="page-gear"><div id="gearRoot"></div></section>
         <section class="page" id="page-chalgear"><div id="chalGearRoot"></div></section>
+        <section class="page" id="page-saerue"><div id="saerueRoot"></div></section>
 
         <section class="page" id="page-roster">
           <div id="rosterContent"></div>
@@ -2279,6 +2281,7 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
       if (pageId === "rewards") renderRewards();
       if (pageId === "gear") renderGear();
       if (pageId === "chalgear") renderChalGear();
+      if (pageId === "saerue") renderSaerue();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -2845,8 +2848,6 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
             </div>
           </div>`).join("")}
 
-        ${who === "새루에" ? saeruePlanHtml() : ""}
-
         ${subWeaponCompareHtml(who)}
 
         <div class="section">
@@ -2876,27 +2877,84 @@ const INITIAL_ROSTER_DATA = {"synced_at":"2026-12-30 20:03 KST","source":"Nexon 
       ["환생의 불꽃", "데브펜 → 도미", "귀 · 눈 · 얼굴 · 벨트는 교체 후보라 보류, 무기는 해방으로 교체"],
       ["어빌리티", "명성 남을 때", "1줄 재사용 20 고정, 3줄 DEX 19 → 보공 · 상추뎀"]
     ];
-    function saeruePlanHtml() {
-      // 기준: 환산 1% = 10억이면 적정, 7.7억(지금 2위 루컨마 수준)이면 바로 구매
-      const FAIR = 10, GOOD = 7.7;
+    // 무보엠 큐브 기댓값 (메수라이브, 확률 2026-06-30 기준, 메소 비용은 본섭 재설정가). matk = 마력% 증가 범위
+    const SAERUE_CUBE_1230 = [
+      { part: "제네 무기", work: "에디 유니크 주문서", goal: "빈칸 → 유니크", p: "마력 1줄 14.6% · 2줄 0.84%", cost: "보유", matk: [0, 9], pick: true },
+      { part: "제네 무기", work: "에디 화이트 30 (다이아)", goal: "유니크 2줄", p: "30개 22.7% (평균 117개)", cost: "87.5억", matk: [12, 18], pick: true },
+      { part: "제네 무기", work: "에디 화이트", goal: "레전 2줄", p: "유니크에서 30개 1.9%", cost: "131.1억", matk: [18, 24] },
+      { part: "제네 무기", work: "윗잠 블랙 30 (마스터)", goal: "마력·보뎀 2줄+", p: "30개 80.1% (평균 19개)", cost: "8.6억", matk: null, pick: true },
+      { part: "엠블렘", work: "에디 화이트 30 (마스터)", goal: "에픽 → 유니크 2줄", p: "30개 6.1% (추정)", cost: "86.0억", matk: [6, 12], pick: true },
+      { part: "엠블렘", work: "에디 화이트", goal: "레전 2줄", p: "유니크에서 30개 2.0%", cost: "125.0억", matk: [12, 18] },
+      { part: "엠블렘", work: "에디 화이트", goal: "레전 3줄", p: "30개 0.36%", cost: "7,365억", matk: [24, 30] },
+      { part: "엠블렘", work: "윗잠 블랙", goal: "레전 3줄", p: "30개 0.9%", cost: "1,488억", matk: [9, 15] },
+      { part: "보조", work: "아무것도 안 함", goal: "비숍 직변 후 못 씀", p: "-", cost: "-", matk: null }
+    ];
+    // 구매 후보 완성품 적정가 = 깡통가 + 목표 옵션까지 큐브 기대 비용. 계산기 결과 오면 채움: { item, goal, cube: 억 }
+    const SAERUE_FINISHED = [];
+    // 환산 → 최종뎀: 주스탯 4:1 공식에서 LUK 비중 빼면 약 0.97배. 마력% 1 = 환산 약 0.46% (환산 사이트 보조·엠블렘 효율에서 역산)
+    const DMG_PER_EFF = 0.97, EFF_PER_MATK = 0.46;
+    const fd = v => (v * DMG_PER_EFF).toFixed(1);
+    function renderSaerue() {
+      const root = document.getElementById("saerueRoot");
+      const FAIR = 10, GOOD = 7.7; // 환산 1%에 10억이면 적정, 7.7억(지금 2위 루컨마)이면 바로 구매
       const buy = SAERUE_BUY_1230.map(r => ({ ...r, per: r.price ? r.eff / r.price : 0, good: r.eff * GOOD, fair: r.eff * FAIR })).sort((a, b) => b.per - a.per || b.eff - a.eff);
       const verdict = r => r.price == null ? '<span class="t-3">시세 확인</span>' : r.price <= r.good ? '<span class="tag value">바로 사</span>' : r.price <= r.fair ? '<span class="tag">살 만함</span>' : `<span class="t-danger">비쌈 (${(r.price - r.fair).toFixed(1)}억 초과)</span>`;
-      return `
+      const matkDmg = m => m ? `${fd(m[0] * EFF_PER_MATK)}~${fd(m[1] * EFF_PER_MATK)}%` : "-";
+      const base = Object.fromEntries(SAERUE_BUY_1230.map(r => [r.to.replace(/ \d+성$/, ""), r]));
+      const finRows = SAERUE_FINISHED.map(f => {
+        const b = base[f.item]; const fair = b && b.price != null ? b.price + f.cube : null;
+        return `<tr><td><strong>${esc(f.item)}</strong></td><td>${esc(f.goal)}</td><td class="r num">${b?.price ?? "-"}</td><td class="r num">${f.cube}</td><td class="r num"><strong>${fair != null ? fair.toFixed(1) + "억" : "-"}</strong></td><td class="r num">${b ? b.fair.toFixed(1) + "억" : "-"}</td></tr>`;
+      }).join("");
+      root.innerHTML = `
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">새루에 스펙업 계산</h1>
+            <p class="page-sub">12/30 기준 · 환산 45,573 · 전투력 8,739만 · 환산(maplescouter) + 옥션 최저가 + 메수라이브 기댓값</p>
+          </div>
+        </div>
+        <div class="banner ok" style="margin-bottom:18px;">
+          <strong>최종뎀 환산 기준:</strong> 환산 +1% ≈ 최종뎀 +${DMG_PER_EFF}% · 마력 +1% ≈ 최종뎀 +${(EFF_PER_MATK * DMG_PER_EFF).toFixed(2)}% (환산 사이트의 보조·엠블렘 효율에서 역산한 값이라 대략이에요)
+        </div>
+
         <div class="section">
-          <div class="sec-head"><span class="sec-title">새루에 다음 스펙업</span><span class="sec-sub">12/30 기준 · 환산 45,573 · 전투력 8,739만</span></div>
-          <div class="card" style="margin-bottom:14px;">
+          <div class="sec-head"><span class="sec-title">1. 공짜 · 보유 재화 쓰는 순서</span><span class="sec-sub">돈 안 드는 것부터</span></div>
+          <div class="card">
             <table>
               <thead><tr><th>재화 · 작업</th><th>어디에</th><th>근거</th></tr></thead>
               <tbody>${SAERUE_FREE_1230.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td>${b}</td><td class="t-2">${c}</td></tr>`).join("")}</tbody>
             </table>
           </div>
+        </div>
+
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">2. 장신구 교체 · 억당 효율과 구매 기준가</span><span class="sec-sub">옥션 깡통 최저가 12/30 20:43~20:53 · 타월드 관세 10% 포함</span></div>
           <div class="card">
             <table>
-              <thead><tr><th>부위</th><th>지금 → 살 것</th><th class="r">최저가(억)</th><th class="r">환산 효율</th><th class="r">1억당</th><th class="r">바로 사 ≤</th><th class="r">적정 ≤</th><th>판정</th><th>비고</th></tr></thead>
-              <tbody>${buy.map(r => `<tr><td>${r.slot}</td><td>${r.from} → <strong>${r.to}</strong></td><td class="r num">${r.price ?? "-"}</td><td class="r num">+${r.eff}%</td><td class="r num"><strong>${r.price ? r.per.toFixed(3) + "%" : "-"}</strong></td><td class="r num">${r.good.toFixed(1)}억</td><td class="r num">${r.fair.toFixed(1)}억</td><td>${verdict(r)}</td><td class="t-2">${r.note}</td></tr>`).join("")}</tbody>
+              <thead><tr><th>부위</th><th>지금 → 살 것</th><th class="r">최저가(억)</th><th class="r">환산</th><th class="r">최종뎀</th><th class="r">1억당</th><th class="r">바로 사 ≤</th><th class="r">적정 ≤</th><th>판정</th><th>비고</th></tr></thead>
+              <tbody>${buy.map(r => `<tr><td>${r.slot}</td><td>${r.from} → <strong>${r.to}</strong></td><td class="r num">${r.price ?? "-"}</td><td class="r num">+${r.eff}%</td><td class="r num"><strong>+${fd(r.eff)}%</strong></td><td class="r num">${r.price ? r.per.toFixed(3) + "%" : "-"}</td><td class="r num">${r.good.toFixed(1)}억</td><td class="r num">${r.fair.toFixed(1)}억</td><td>${verdict(r)}</td><td class="t-2">${r.note}</td></tr>`).join("")}</tbody>
             </table>
           </div>
-          <p class="t-3" style="font-size:12px; margin-top:8px;">구매 기준: 환산 1%에 7.7억 이하면 바로 사(지금 루컨마 수준), 10억 이하면 살 만함. 기준가는 표본 평균 옵션(INT 유닉 2줄 정도) 매물 기준이라, 깡통이면 큐브 값만큼 깎아서 보세요. 최저가는 잠재 없는 깡통 가격이에요. 효율은 환산 사이트의 표본 평균 옵션 기준이고 세트 변화가 들어갔는지는 확인 못 했어요.</p>
+          <p class="t-3" style="font-size:12px; margin-top:8px;">구매 기준: 환산 1%에 ${GOOD}억 이하면 바로 사(지금 루컨마 수준), ${FAIR}억 이하면 살 만함. 기준가는 표본 평균 옵션(INT 유닉 2줄 정도) 매물 기준이고, 최저가는 잠재 없는 깡통 가격이에요. 세트 변화가 효율에 들어갔는지는 확인 못 했어요.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">3. 무기 · 보조 · 엠블렘 큐브 기댓값</span><span class="sec-sub">✔ = 이 순서로 쓰기 · 비용은 메소 재설정 기준(본섭 가격)</span></div>
+          <div class="card">
+            <table>
+              <thead><tr><th class="c">순서</th><th>부위</th><th>작업</th><th>목표</th><th>확률 · 개수</th><th class="r">메소 기대비용</th><th class="r">마력%</th><th class="r">최종뎀</th></tr></thead>
+              <tbody>${SAERUE_CUBE_1230.map(r => `<tr${r.pick ? "" : ' class="t-3"'}><td class="c">${r.pick ? "✔" : ""}</td><td>${r.part}</td><td>${r.work}</td><td>${r.goal}</td><td>${r.p}</td><td class="r num">${r.cost}</td><td class="r num">${r.matk ? `+${r.matk[0]}~${r.matk[1]}` : "-"}</td><td class="r num"><strong>${matkDmg(r.matk)}</strong></td></tr>`).join("")}</tbody>
+            </table>
+          </div>
+          <p class="t-3" style="font-size:12px; margin-top:8px;">제네 무기 마력%는 빈칸(0) 대비예요. 지금 무기 에디(유니크 마9·마6 = 15%)가 해방 때 넘어오면 무기 쪽 증가량은 그만큼 줄고, 그때는 에디 주문서를 엠블렘에 쓰는 게 나아요.</p>
+        </div>
+
+        <div class="section">
+          <div class="sec-head"><span class="sec-title">4. 옵션 붙은 완성품 적정가</span><span class="sec-sub">적정가 = 깡통 최저가 + 목표 옵션까지 큐브 기대 비용</span></div>
+          ${SAERUE_FINISHED.length ? `<div class="card"><table>
+            <thead><tr><th>아이템</th><th>목표 옵션</th><th class="r">깡통(억)</th><th class="r">큐브 기대(억)</th><th class="r">완성품 적정가</th><th class="r">환산 기준 상한</th></tr></thead>
+            <tbody>${finRows}</tbody></table></div>
+            <p class="t-3" style="font-size:12px; margin-top:8px;">매물이 완성품 적정가보다 싸면 직접 돌리는 것보다 이득이고, 환산 기준 상한보다도 싸면 사도 돼요.</p>`
+          : `<div class="card card-pad t-2">기댓값 계산기의 구매 후보 장신구 결과(깡통 → INT 옵션 기대 비용)를 받으면 여기에 채워요.</div>`}
         </div>`;
     }
     // 보조무기 잠재 한 줄이 최종 데미지를 몇 % 올리는지 (공%, 보공%, 방무%)
