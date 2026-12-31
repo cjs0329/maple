@@ -1,5 +1,5 @@
 {
-  "synced_at": "2026-12-30 20:03 KST",
+  "synced_at": "2026-12-31 14:01 KST",
   "source": "Nexon Open API (open.api.nexon.com)",
   "characters": [
     {
@@ -12,32 +12,32 @@
       "level": 287,
       "exp_rate": "70.640",
       "guild": "단풍잎",
-      "image": "https://open.api.nexon.com/static/maplestory/character/look/OFMEHAFOGKAGMIMIBDBMNCDOKIKENHINHPKGDNHNLOPAIJBHDELBFMAAEOMNKAIPNNGHOMGONGELANMDHALJILKCNJBEGNIAIMMODFMBAJNGFCIMDKBCEIGHHBFLGICMFANKJBJHLGGGNMOMOEEBANNENIIBAFJALMAKIAELCEFDFMHKJILMEBALJPNALHBCPKJNIIEFFGPKOINEFNKHIJEHMFEOJJJDKKCHFONBFMBCBEKEKFIHEHBKIFCPPEJJDEBIMGAKNNAHMAKKPLIHAGMABBEMDJMFBBEICHBCGFJPOKHJAINNBBJJOGKMAIODDOEHMFKKBFCNAJKMMFHAEMLENJNJAICALEPKNPIADMELPNGCPEPOPHFAGILDBFBNHAPIMPGEGLKMFPENBJINGMJJKNMFCFLLMLIPIMPPDAMMLCDAMNMKELLLHCIEDHLCHDPNMGHJNNCCDCDHGFADDHLCJGNNOMGOLGLOEBJKDNJLGONNAHCNNEFPOAFMGHBHPKJALPILPCHHMGMLAONDHPCAODBFEBMNHLBBGCIAPDALCKKPKABFGGOMEGGGLIDGPLEICAGJCOPLGCAFLAKLPEKLOHDLLAKGIHGKJHBOFOHDBMFFOBIHIAOBMDDIMBOOAPMMGIFFMNGKBMMEKFBIEEOEDGPHNFGHFIEFDADAOKDPGABDOIAGMCAEPDDGJOPCEKMFAPCDOLHIMHAKMNAIKPGMNIEGOFGFIIMMLKJFLCFLJBBECLJPMLFDLCFFBAGMJFPJGPOOCMNPDHJLKMKCMHBHAOJHNDDIPKKFHCPCPFGOJJKAHFBLKOBJLMJLLEGAEDFEFFDMIKMOOABJMECFAOCIDJKODKCIKEEJHOGGHNGOMACBKKJHLLLHGMGPBDCLNGFFOMFHGLNGBOKEMHCBDCKPEBNAHEGEJMFHBEGPKLCPMKPPJPENKPNCADEPNOIJECPNAODKCNDCECNOGNAOAELEGHICPBHJAIJFOOKMIMACNKOFFKFPCKLMPBGHOKIB?wmotion=W00",
+      "image": "https://open.api.nexon.com/static/maplestory/character/look/OFMEHAFOGKAGMIMIBDBMNCDOKIKENHINHPKGDNHNLOPAIJBHDELBFMAAEOMNKAIPEEEEFLDAHIPFOBFPPNLCPMAFIHOJLENHBJNPNHACNIEOOBJIFCDBAMIAJGCBAIINJLIFNFEBCNNPLFGGNKFENNICLFIIEALLIDDLBAJFFFCMEAKHKEIMJOAGAAEIOCFEOFOFPFCOFPLHBILEIGKPCGBPDILOBHDHICFAILLJBECEGGEIAMFLPHGOALNGGCNGOPDGLLIJPBOJDHDJILHBGIPGEJLECLIHOODKLOCLNNMFBHBFMOCOCPPEFHLLMCDIGOBAMLHNKANFAPHJJENHCIEKBHKHACLBDIOJDFMGKMEEMCBBKEKADJHLABBELOICJIBPGBJLHGCLAFFMLGMPLHKGJCCFHILNDJANJMNPBONBMOJBJLDNAGIOGNMDHCIKOMFCKHAPBGMOLIOKCOJGHDPOAHMMCMNICBIPAGFDFLECMHLIFGFMIDDNDFDLBLLNINOKIMJDPNMJBIIEFLMJEBCNCCNIKBLCOAAPONFMMFIPLHDEOJKGEGJJNCMLJNGAMNLNLOHOOHIFDANBAKMNCLBFNNLCFPCCFLHFKFJAGONEHGNIFGBOJLFBBBPMCKAHPGFIKJBKIGJFLNKLDBCLNFDCLLGBDGNKOJEKAPJPOEHPOLMGHEPHKBPOEJCGKGDFEGHIDGKCEGJMJOOIBKPFCHDEICJEOGDCJFNOOLKMCBAILOJKEIJBMDJIGGHGHDCEPFHFIGBFICGNFMHNGAHPDDPIDOILCIPMLGGELJKDDLKBDNPNNCDJBAKDNBMECMNLNGEIHOKIBFJPNPFKJCFKOLKPAFBNCNODDJFPHNJLMEDIIGIAJGIMLAKLNEANJCIOAAOMJFHPHPEKALBFBCFJFLPBGOMEOJFDLLKCFGCHAHJMKNHIDEKLKAFCAOBMDDLGAGHNDGECJHLBLFPNCOKKHKICJJONFKMIKJAPKDPACHBMIKJEILKOGKJEGPMLGJNB?wmotion=W00",
       "date_create": "2026-06-18T00:00+09:00",
       "liberation_quest_clear": "",
-      "combat_power": 112113410,
+      "combat_power": 108442395,
       "stats": {
-        "전투력": "112113410",
-        "STR": "4798",
-        "DEX": "4141",
-        "INT": "49389",
-        "LUK": "7245",
-        "HP": "74919",
-        "공격력": "1760",
-        "마력": "5182",
-        "보스 몬스터 데미지": "371.00",
-        "방어율 무시": "94.53",
-        "크리티컬 확률": "131",
-        "크리티컬 데미지": "118.20",
-        "데미지": "103.00",
-        "최종 데미지": "188.93",
-        "버프 지속시간": "52",
+        "전투력": "108442395",
+        "STR": "4063",
+        "DEX": "3638",
+        "INT": "51660",
+        "LUK": "6671",
+        "HP": "61962",
+        "공격력": "1617",
+        "마력": "4984",
+        "보스 몬스터 데미지": "390.00",
+        "방어율 무시": "92.84",
+        "크리티컬 확률": "79",
+        "크리티컬 데미지": "86.20",
+        "데미지": "104.00",
+        "최종 데미지": "186.70",
+        "버프 지속시간": "28",
         "재사용 대기시간 감소 (초)": "2",
-        "아이템 드롭률": "115",
-        "메소 획득량": "19",
-        "아케인포스": "1410",
-        "어센틱포스": "410",
-        "스타포스": "245"
+        "아이템 드롭률": "12",
+        "메소 획득량": "20",
+        "아케인포스": "1320",
+        "어센틱포스": "370",
+        "스타포스": "282"
       },
       "beauty": {
         "hair": {
@@ -257,30 +257,30 @@
         {
           "part": "얼굴장식",
           "slot": "얼굴장식",
-          "name": "루즈 컨트롤 머신 마크",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJBND",
-          "starforce": 17,
+          "name": "트와일라이트 마크",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJALG",
+          "starforce": 18,
           "scroll_upgrade": 0,
-          "potential_grade": "레전드리",
+          "potential_grade": "유니크",
           "potential": [
-            "아이템 드롭률 +20%",
             "INT +9%",
-            "최대 HP +9%"
+            "방어력 +6%",
+            "INT +6%"
           ],
           "additional_grade": "에픽",
           "additional": [
-            "마력 +11",
+            "INT +4%",
             "INT +2%",
-            "올스탯 +3"
+            "최대 HP +2%"
           ],
           "soul_name": "",
           "soul_option": "",
           "special_ring_level": 0,
           "add_option": {
-            "str": 25,
-            "dex": 50,
-            "int": 25,
-            "luk": 50,
+            "str": 20,
+            "dex": 40,
+            "int": 60,
+            "luk": 0,
             "max_hp": 0,
             "attack_power": 0,
             "magic_power": 0,
@@ -289,12 +289,12 @@
             "damage": 0
           },
           "base_option": {
-            "attack_power": 10,
-            "magic_power": 10
+            "attack_power": 5,
+            "magic_power": 5
           },
           "total_option": {
-            "attack_power": 31,
-            "magic_power": 31
+            "attack_power": 32,
+            "magic_power": 32
           }
         },
         {
@@ -687,8 +687,8 @@
         {
           "part": "반지",
           "slot": "반지1",
-          "name": "어비스 헌터스 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMG",
+          "name": "컨티뉴어스 링",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
           "starforce": 0,
           "scroll_upgrade": 0,
           "potential_grade": "",
@@ -697,7 +697,7 @@
           "additional": [],
           "soul_name": "",
           "soul_option": "",
-          "special_ring_level": 0,
+          "special_ring_level": 4,
           "add_option": {
             "str": 0,
             "dex": 0,
@@ -711,12 +711,12 @@
             "damage": 0
           },
           "base_option": {
-            "attack_power": 20,
-            "magic_power": 20
+            "attack_power": 4,
+            "magic_power": 4
           },
           "total_option": {
-            "attack_power": 20,
-            "magic_power": 20
+            "attack_power": 4,
+            "magic_power": 4
           }
         },
         {
@@ -765,20 +765,20 @@
         {
           "part": "반지",
           "slot": "반지3",
-          "name": "어웨이크 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEPJ",
-          "starforce": 0,
+          "name": "여명의 가디언 엔젤 링",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEPH",
+          "starforce": 18,
           "scroll_upgrade": 3,
-          "potential_grade": "레전드리",
+          "potential_grade": "유니크",
           "potential": [
-            "아이템 드롭률 +20%",
-            "올스탯 +6%",
-            "INT +9%"
+            "INT +9%",
+            "INT +6%",
+            "LUK +6%"
           ],
           "additional_grade": "에픽",
           "additional": [
-            "마력 +11",
-            "STR +10",
+            "INT +4%",
+            "올스탯 +3",
             "마력 +10"
           ],
           "soul_name": "",
@@ -797,32 +797,32 @@
             "damage": 0
           },
           "base_option": {
-            "attack_power": 10,
-            "magic_power": 10
+            "attack_power": 2,
+            "magic_power": 2
           },
           "total_option": {
-            "attack_power": 25,
-            "magic_power": 25
+            "attack_power": 35,
+            "magic_power": 47
           }
         },
         {
           "part": "반지",
           "slot": "반지4",
-          "name": "글로리온 링 : 슈프림",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEPH",
+          "name": "이터널 플레임 링",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
           "starforce": 0,
           "scroll_upgrade": 0,
           "potential_grade": "레전드리",
           "potential": [
-            "아이템 드롭률 +20%",
-            "올스탯 +6%",
-            "올스탯 +6%"
+            "메소 획득량 +20%",
+            "INT +9%",
+            "INT +9%"
           ],
           "additional_grade": "에픽",
           "additional": [
-            "INT +4%",
-            "방어력 +2%",
-            "DEX +2%"
+            "INT +14",
+            "INT +10",
+            "마력 +10"
           ],
           "soul_name": "",
           "soul_option": "",
@@ -894,8 +894,8 @@
         {
           "part": "훈장",
           "slot": "훈장",
-          "name": "미궁의 깊이를 아는 자",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOGIGNH",
+          "name": "카오스 벨룸 킬러",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOOE",
           "starforce": 0,
           "scroll_upgrade": 0,
           "potential_grade": "",
@@ -918,12 +918,12 @@
             "damage": 0
           },
           "base_option": {
-            "attack_power": 5,
-            "magic_power": 5
+            "attack_power": 0,
+            "magic_power": 0
           },
           "total_option": {
-            "attack_power": 5,
-            "magic_power": 5
+            "attack_power": 0,
+            "magic_power": 0
           }
         },
         {
@@ -1171,21 +1171,60 @@
         {
           "part": "펜던트",
           "slot": "펜던트2",
-          "name": "그리드 펜던트",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOAJFPI",
+          "name": "데이브레이크 펜던트",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOAJDKC",
+          "starforce": 18,
+          "scroll_upgrade": 6,
+          "potential_grade": "유니크",
+          "potential": [
+            "INT +9%",
+            "INT +6%",
+            "INT +6%"
+          ],
+          "additional_grade": "에픽",
+          "additional": [
+            "마력 +11",
+            "마력 +10",
+            "방어력 +100"
+          ],
+          "soul_name": "",
+          "soul_option": "",
+          "special_ring_level": 0,
+          "add_option": {
+            "str": 20,
+            "dex": 0,
+            "int": 60,
+            "luk": 0,
+            "max_hp": 2520,
+            "attack_power": 0,
+            "magic_power": 0,
+            "all_stat": 7,
+            "boss_damage": 0,
+            "damage": 0
+          },
+          "base_option": {
+            "attack_power": 2,
+            "magic_power": 2
+          },
+          "total_option": {
+            "attack_power": 41,
+            "magic_power": 44
+          }
+        },
+        {
+          "part": "반지",
+          "slot": "예비 특수 반지",
+          "name": "리스트레인트 링",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIHHJ",
           "starforce": 0,
           "scroll_upgrade": 0,
-          "potential_grade": "에픽",
-          "potential": [
-            "STR +6%",
-            "4초 당 16의 HP 회복",
-            "DEX +10"
-          ],
+          "potential_grade": "",
+          "potential": [],
           "additional_grade": "",
           "additional": [],
           "soul_name": "",
           "soul_option": "",
-          "special_ring_level": 0,
+          "special_ring_level": 4,
           "add_option": {
             "str": 0,
             "dex": 0,
@@ -1199,16 +1238,16 @@
             "damage": 0
           },
           "base_option": {
-            "attack_power": 0,
-            "magic_power": 0
+            "attack_power": 4,
+            "magic_power": 4
           },
           "total_option": {
-            "attack_power": 0,
-            "magic_power": 0
+            "attack_power": 4,
+            "magic_power": 4
           }
         }
       ],
-      "equipment_preset_no": 2,
+      "equipment_preset_no": 1,
       "equipment_presets": {
         "1": [
           {
@@ -1252,6 +1291,49 @@
             "total_option": {
               "attack_power": 14,
               "magic_power": 25
+            }
+          },
+          {
+            "part": "얼굴장식",
+            "slot": "얼굴장식",
+            "name": "트와일라이트 마크",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJALG",
+            "starforce": 18,
+            "scroll_upgrade": 0,
+            "potential_grade": "유니크",
+            "potential": [
+              "INT +9%",
+              "방어력 +6%",
+              "INT +6%"
+            ],
+            "additional_grade": "에픽",
+            "additional": [
+              "INT +4%",
+              "INT +2%",
+              "최대 HP +2%"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 20,
+              "dex": 40,
+              "int": 60,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 6,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 5,
+              "magic_power": 5
+            },
+            "total_option": {
+              "attack_power": 32,
+              "magic_power": 32
             }
           },
           {
@@ -1643,6 +1725,41 @@
           },
           {
             "part": "반지",
+            "slot": "반지1",
+            "name": "컨티뉴어스 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "",
+            "potential": [],
+            "additional_grade": "",
+            "additional": [],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 4,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            },
+            "total_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            }
+          },
+          {
+            "part": "반지",
             "slot": "반지2",
             "name": "테네브리스 원정대 반지",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEOG",
@@ -1678,6 +1795,92 @@
             "base_option": {
               "attack_power": 10,
               "magic_power": 10
+            },
+            "total_option": {
+              "attack_power": 25,
+              "magic_power": 25
+            }
+          },
+          {
+            "part": "반지",
+            "slot": "반지3",
+            "name": "여명의 가디언 엔젤 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEPH",
+            "starforce": 18,
+            "scroll_upgrade": 3,
+            "potential_grade": "유니크",
+            "potential": [
+              "INT +9%",
+              "INT +6%",
+              "LUK +6%"
+            ],
+            "additional_grade": "에픽",
+            "additional": [
+              "INT +4%",
+              "올스탯 +3",
+              "마력 +10"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 2,
+              "magic_power": 2
+            },
+            "total_option": {
+              "attack_power": 35,
+              "magic_power": 47
+            }
+          },
+          {
+            "part": "반지",
+            "slot": "반지4",
+            "name": "이터널 플레임 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "레전드리",
+            "potential": [
+              "메소 획득량 +20%",
+              "INT +9%",
+              "INT +9%"
+            ],
+            "additional_grade": "에픽",
+            "additional": [
+              "INT +14",
+              "INT +10",
+              "마력 +10"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 25,
+              "magic_power": 25
             },
             "total_option": {
               "attack_power": 25,
@@ -1725,6 +1928,41 @@
             "total_option": {
               "attack_power": 1,
               "magic_power": 18
+            }
+          },
+          {
+            "part": "훈장",
+            "slot": "훈장",
+            "name": "카오스 벨룸 킬러",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOOE",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "",
+            "potential": [],
+            "additional_grade": "",
+            "additional": [],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 0,
+              "magic_power": 0
+            },
+            "total_option": {
+              "attack_power": 0,
+              "magic_power": 0
             }
           },
           {
@@ -1967,205 +2205,6 @@
             "total_option": {
               "attack_power": 5,
               "magic_power": 5
-            }
-          },
-          {
-            "part": "얼굴장식",
-            "slot": "얼굴장식",
-            "name": "트와일라이트 마크",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJALG",
-            "starforce": 18,
-            "scroll_upgrade": 0,
-            "potential_grade": "유니크",
-            "potential": [
-              "INT +9%",
-              "방어력 +6%",
-              "INT +6%"
-            ],
-            "additional_grade": "에픽",
-            "additional": [
-              "INT +4%",
-              "INT +2%",
-              "최대 HP +2%"
-            ],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 20,
-              "dex": 40,
-              "int": 60,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 6,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 5,
-              "magic_power": 5
-            },
-            "total_option": {
-              "attack_power": 32,
-              "magic_power": 32
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지1",
-            "name": "컨티뉴어스 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "",
-            "potential": [],
-            "additional_grade": "",
-            "additional": [],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 4,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 4,
-              "magic_power": 4
-            },
-            "total_option": {
-              "attack_power": 4,
-              "magic_power": 4
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지3",
-            "name": "여명의 가디언 엔젤 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEPH",
-            "starforce": 18,
-            "scroll_upgrade": 3,
-            "potential_grade": "유니크",
-            "potential": [
-              "INT +9%",
-              "INT +6%",
-              "LUK +6%"
-            ],
-            "additional_grade": "에픽",
-            "additional": [
-              "INT +4%",
-              "올스탯 +3",
-              "마력 +10"
-            ],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 2,
-              "magic_power": 2
-            },
-            "total_option": {
-              "attack_power": 35,
-              "magic_power": 47
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지4",
-            "name": "이터널 플레임 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "레전드리",
-            "potential": [
-              "메소 획득량 +20%",
-              "INT +9%",
-              "INT +9%"
-            ],
-            "additional_grade": "에픽",
-            "additional": [
-              "INT +14",
-              "INT +10",
-              "마력 +10"
-            ],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 25,
-              "magic_power": 25
-            },
-            "total_option": {
-              "attack_power": 25,
-              "magic_power": 25
-            }
-          },
-          {
-            "part": "훈장",
-            "slot": "훈장",
-            "name": "카오스 벨룸 킬러",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOOE",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "",
-            "potential": [],
-            "additional_grade": "",
-            "additional": [],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 0,
-              "magic_power": 0
-            },
-            "total_option": {
-              "attack_power": 0,
-              "magic_power": 0
             }
           },
           {
@@ -3243,6 +3282,41 @@
               "attack_power": 5,
               "magic_power": 5
             }
+          },
+          {
+            "part": "반지",
+            "slot": "예비 특수 반지",
+            "name": "리스트레인트 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIHHJ",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "",
+            "potential": [],
+            "additional_grade": "",
+            "additional": [],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 4,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            },
+            "total_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            }
           }
         ],
         "3": [
@@ -3287,6 +3361,49 @@
             "total_option": {
               "attack_power": 14,
               "magic_power": 25
+            }
+          },
+          {
+            "part": "얼굴장식",
+            "slot": "얼굴장식",
+            "name": "트와일라이트 마크",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJALG",
+            "starforce": 18,
+            "scroll_upgrade": 0,
+            "potential_grade": "유니크",
+            "potential": [
+              "INT +9%",
+              "방어력 +6%",
+              "INT +6%"
+            ],
+            "additional_grade": "에픽",
+            "additional": [
+              "INT +4%",
+              "INT +2%",
+              "최대 HP +2%"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 20,
+              "dex": 40,
+              "int": 60,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 6,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 5,
+              "magic_power": 5
+            },
+            "total_option": {
+              "attack_power": 32,
+              "magic_power": 32
             }
           },
           {
@@ -3678,6 +3795,41 @@
           },
           {
             "part": "반지",
+            "slot": "반지1",
+            "name": "컨티뉴어스 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "",
+            "potential": [],
+            "additional_grade": "",
+            "additional": [],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 4,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            },
+            "total_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            }
+          },
+          {
+            "part": "반지",
             "slot": "반지2",
             "name": "테네브리스 원정대 반지",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEOG",
@@ -3713,6 +3865,92 @@
             "base_option": {
               "attack_power": 10,
               "magic_power": 10
+            },
+            "total_option": {
+              "attack_power": 25,
+              "magic_power": 25
+            }
+          },
+          {
+            "part": "반지",
+            "slot": "반지3",
+            "name": "여명의 가디언 엔젤 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEPH",
+            "starforce": 18,
+            "scroll_upgrade": 3,
+            "potential_grade": "유니크",
+            "potential": [
+              "INT +9%",
+              "INT +6%",
+              "LUK +6%"
+            ],
+            "additional_grade": "에픽",
+            "additional": [
+              "INT +4%",
+              "올스탯 +3",
+              "마력 +10"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 2,
+              "magic_power": 2
+            },
+            "total_option": {
+              "attack_power": 35,
+              "magic_power": 47
+            }
+          },
+          {
+            "part": "반지",
+            "slot": "반지4",
+            "name": "이터널 플레임 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "레전드리",
+            "potential": [
+              "메소 획득량 +20%",
+              "INT +9%",
+              "INT +9%"
+            ],
+            "additional_grade": "에픽",
+            "additional": [
+              "INT +14",
+              "INT +10",
+              "마력 +10"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 25,
+              "magic_power": 25
             },
             "total_option": {
               "attack_power": 25,
@@ -3760,6 +3998,41 @@
             "total_option": {
               "attack_power": 1,
               "magic_power": 18
+            }
+          },
+          {
+            "part": "훈장",
+            "slot": "훈장",
+            "name": "카오스 벨룸 킬러",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOOE",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "",
+            "potential": [],
+            "additional_grade": "",
+            "additional": [],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 0,
+              "magic_power": 0
+            },
+            "total_option": {
+              "attack_power": 0,
+              "magic_power": 0
             }
           },
           {
@@ -4002,205 +4275,6 @@
             "total_option": {
               "attack_power": 5,
               "magic_power": 5
-            }
-          },
-          {
-            "part": "얼굴장식",
-            "slot": "얼굴장식",
-            "name": "트와일라이트 마크",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPDJALG",
-            "starforce": 18,
-            "scroll_upgrade": 0,
-            "potential_grade": "유니크",
-            "potential": [
-              "INT +9%",
-              "방어력 +6%",
-              "INT +6%"
-            ],
-            "additional_grade": "에픽",
-            "additional": [
-              "INT +4%",
-              "INT +2%",
-              "최대 HP +2%"
-            ],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 20,
-              "dex": 40,
-              "int": 60,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 6,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 5,
-              "magic_power": 5
-            },
-            "total_option": {
-              "attack_power": 32,
-              "magic_power": 32
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지1",
-            "name": "컨티뉴어스 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "",
-            "potential": [],
-            "additional_grade": "",
-            "additional": [],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 4,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 4,
-              "magic_power": 4
-            },
-            "total_option": {
-              "attack_power": 4,
-              "magic_power": 4
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지3",
-            "name": "여명의 가디언 엔젤 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEPH",
-            "starforce": 18,
-            "scroll_upgrade": 3,
-            "potential_grade": "유니크",
-            "potential": [
-              "INT +9%",
-              "INT +6%",
-              "LUK +6%"
-            ],
-            "additional_grade": "에픽",
-            "additional": [
-              "INT +4%",
-              "올스탯 +3",
-              "마력 +10"
-            ],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 2,
-              "magic_power": 2
-            },
-            "total_option": {
-              "attack_power": 35,
-              "magic_power": 47
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지4",
-            "name": "이터널 플레임 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "레전드리",
-            "potential": [
-              "메소 획득량 +20%",
-              "INT +9%",
-              "INT +9%"
-            ],
-            "additional_grade": "에픽",
-            "additional": [
-              "INT +14",
-              "INT +10",
-              "마력 +10"
-            ],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 25,
-              "magic_power": 25
-            },
-            "total_option": {
-              "attack_power": 25,
-              "magic_power": 25
-            }
-          },
-          {
-            "part": "훈장",
-            "slot": "훈장",
-            "name": "카오스 벨룸 킬러",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOGJOOE",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "",
-            "potential": [],
-            "additional_grade": "",
-            "additional": [],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 0,
-              "magic_power": 0
-            },
-            "total_option": {
-              "attack_power": 0,
-              "magic_power": 0
             }
           },
           {
@@ -4569,30 +4643,30 @@
       "class": "아크메이지(불,독)",
       "class_level": "6",
       "level": 278,
-      "exp_rate": "88.568",
+      "exp_rate": "91.679",
       "guild": "단풍잎",
-      "image": "https://open.api.nexon.com/static/maplestory/character/look/OJMAGKCJIMIJELMGJEPFELMIKAHCGMIBLHHHGBPPCJLDNINLDFMGILGCCIGGNNHAMLEAPJPODOKPJIKCBHLGGGLIKPMNIHMLNMKGEHCOGDKMCKFEODAONDNGMFLHEIOGJOLEGFCNBAPMAHIDHHPOJAKHPGKNJHJLDENIMPKEMIFEJMFCLCKPIIBEIKJCONMGJEJIFDLLNJIHAOBPJIMFFCHHPFBCEJMBOKOLDAECNFMFMAFDNOPBODPJHBIJALCKLMAKMEEJJKBNHACAHGLGMCLDMKHIFEIDNBEIAEECCMBALNNPLPPELBFEBNAMOEJECCMBLOEIBCOKKNDKMAKKIPCIBHIPILFAADDKNIHHGIGIAAJNPGMOBMOOHJIOECNBAPNBOCKPEONICCKHDBMEILCKIAMFGHNGBBFNPNOKAEEOEBDCEBLJINOPKBJBAAJHKIEKBGMHCEOKHIHNFDPKFLIDKEEHBALBGFICFDKPAJKPGENFKEDLMOBKOHMKJLHJLCBLJDAOAEDBPGIGFEDJALCIKEMFKPMCIHBGLPDALFMNNAMEHAKNHKJCGONBBMFGELMFLGHIOANMONLABBEJBLMLNMOPNJIIHBKGBCBNOILBDFBFBCGAMALBMKLHKJLNJNALLMDGMILAECPPGBHJCNFOGEOGMPLDBCEJJDEGJBOKNDDMHKJPCAMCGKNCKKMGMILEGCDBEPLIGPKMNKJEJGOECMCNIEABLKBPBBGCINLEGAELLLJMPFCLHADDDGOHLEDMAKKINLCMDDNKFIKGICPCHOBJOLPDLMHEBEMEMCMFKGPGECJIFLOFHLDHPAIBLKOKGBMALADLOIGAHNFJCHCELMJMBKHPNINLPIGAPEMEFILPOEMLGCEIAOEJNEPPHPNIOPHCEGNIEMFPNHEGPOFOPNHDFENPJKFDOGLFMPJLKNDCGDKFOJGJEIBLPDFJPABDPDKHJIDABAADHPKCAFAJMINPHFLNEOPJBLHFIFMAEKPGMABGLMBPDOHLNHGC?wmotion=W02",
+      "image": "https://open.api.nexon.com/static/maplestory/character/look/ONOEJNFEGFCHMFOGGJODDPBNIOKCAJLGINFFIDLIJCIBEJBEHDOKJELFOAHBDONHMADGFFAPIFBHJKIAEHIEKGLDPOOBABBCAJKGKCMPJLIDLEJLBIOEDABPIEFDHOMHENMIDGGBDFAALKKILAGGKJHEALAJHOHJKFBOOAFKJEJGOGNKLFLDDIEFBJEFGDHPDNNDBCGMAAGCPOKCCONLFPFJNOGGOGGCGDKMLGLPCPODGICHHAJIFGENBBBOEKJGNMJBFKJDNLDOKCGNHKPFHECBEEPLPEHKNEHHOCKLFNGPGKBKMIPBJOPEDHHNGNODACLFGLEMOKJFFLDGAKFALINHIMEPNACBCKAAEGPAABBGLMPBMJOGOKJODCFBEMJKHLIKJADLJNLPFPAELDEPNPCBLGKKHEMLPCJGGLGALFOLCMGDDLBFCOLEKPDACNOBKNHPEJKBLPAOOKKPPCIDOJBIGFACHDONCBNFGIPKMHAKBIKGOANCMNELIDKCJCIBKJIGCOFOCGBKMFBKMAEGIKADONCGKMACGJHALANKHDPPLCBHGPNMLDBCLLODGJAPBIJOPHELDIPJCHGOHHBEHIFAEMGHAECNMDDKIAOHCEHEBNABGNPIHNODCJJKFAFLCGMBILLAEAHCMHPPMNHPNCGLEKCFJOCDFHLCFFMHHBBOJOPGNOIONFCJPEFOFBFGBHAFEIBENJCAOOGALOHKNFBPDFEPLPGHEMLAIFKCENKILNOHIDJAALLBENGKDCNNKBKCJFJAJCFIAPKPOMAGAAFIKIDEPOCCIGOJCPJIFMGMKCAMJALMLGIBCDEKGKGMMHEOLEEOLBLGAHBHFHLFCFPAMHMHLDMGAHINEDNPMIHPLMNHAGDGAKAAKCFOFBILOAMKKJICPLEPPOCLPHHNMCACMNLNMAAACKKBPNICBFMFNMNLPKNKDMGFAECANEILEAJBMKLGJKIEICKFIEHAKBBJCAPKKIOAIPJIBOKJEEDOEIOJMMNIHANDLBDPJCLF?wmotion=W02",
       "date_create": "2024-01-27T00:00+09:00",
       "liberation_quest_clear": "",
-      "combat_power": 83088606,
+      "combat_power": 90456952,
       "stats": {
-        "전투력": "83088606",
-        "STR": "4882",
-        "DEX": "3705",
-        "INT": "43409",
-        "LUK": "6045",
-        "HP": "69904",
-        "공격력": "1818",
-        "마력": "4731",
-        "보스 몬스터 데미지": "371.00",
-        "방어율 무시": "91.09",
-        "크리티컬 확률": "109",
+        "전투력": "90456952",
+        "STR": "4845",
+        "DEX": "3674",
+        "INT": "43524",
+        "LUK": "6014",
+        "HP": "67774",
+        "공격력": "1644",
+        "마력": "4419",
+        "보스 몬스터 데미지": "376.00",
+        "방어율 무시": "93.71",
+        "크리티컬 확률": "122",
         "크리티컬 데미지": "114.10",
         "데미지": "149.00",
-        "최종 데미지": "194.14",
-        "버프 지속시간": "151",
+        "최종 데미지": "267.68",
+        "버프 지속시간": "115",
         "재사용 대기시간 감소 (초)": "2",
-        "아이템 드롭률": "106",
+        "아이템 드롭률": "56",
         "메소 획득량": "24",
         "아케인포스": "1460",
         "어센틱포스": "220",
@@ -4600,7 +4674,7 @@
       },
       "beauty": {
         "hair": {
-          "name": "검은색 리르하 헤어",
+          "name": "검은색 새내기 헤어",
           "base_color": "검은색",
           "mix_color": "",
           "mix_rate": "0"
@@ -8996,7 +9070,7 @@
           "level": 6,
           "max_level": 11,
           "force": 60,
-          "growth_count": 1120,
+          "growth_count": 1160,
           "require_growth_count": 444,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOB"
         },
@@ -9006,7 +9080,7 @@
           "level": 4,
           "max_level": 11,
           "force": 40,
-          "growth_count": 883,
+          "growth_count": 923,
           "require_growth_count": 224,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOA"
         },
@@ -9016,7 +9090,7 @@
           "level": 4,
           "max_level": 11,
           "force": 40,
-          "growth_count": 661,
+          "growth_count": 701,
           "require_growth_count": 224,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOD"
         },
@@ -9026,7 +9100,7 @@
           "level": 4,
           "max_level": 11,
           "force": 40,
-          "growth_count": 480,
+          "growth_count": 520,
           "require_growth_count": 224,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOC"
         }
@@ -13722,35 +13796,35 @@
       "gender": "여",
       "class": "레테",
       "class_level": "6",
-      "level": 280,
-      "exp_rate": "80.189",
+      "level": 282,
+      "exp_rate": "21.775",
       "guild": "오잉",
       "image": "https://open.api.nexon.com/static/maplestory/character/look/BEAHBENLGJIHEKHPABPMMPNMBMNFCLCKFBKHDJNBKPEFLNAFPEKOJBHCLMPBBBJINMFOKDALIMEKPJEBGABNFKGFLLOJCHGBGFMGAMGMANMAJGHJCNIDBBFJEMDLKJEPMFIINJINLMMHLEFNPNAMINFJGNJDNELIAEPHCAKLBGKGJOPJMCKHHFPLBEFKIGADFPDNIDGBFNFOHMDCBAODOMFOBNCHCOAILGOEDJIOMLOFOMLIACOENFHDADDAPOFMGEIJKAKJJOLKFOCEMGKLKPICOAEHOIKHFABDPEMDHDKICPBJMBCOJOHKICAGLEEJHEGHGGKMKFCCGDPGJEMKNAOOEAJGBGHIIEGGACBNLNFBAPCOLBPOACFKOLOIGGIACMOANPFIFAEJJKGJBEIPCOIAJNKKPCMFDMBJEDEOJDLMGAPGHCFBBHNIGCCDNLGIFBAJEILIBFBFAIDGHGMLPFAPADEHNHFJBJIIAIDHHGMMOIGPBEIOPKKEBKJAALJDMLAMBPMNKAIFIHGLMBPOEMAIIFACNOEMIKNLFCAJHPNIPHEBMOCMEKGJPKIIFELHMDELPFPCAAOIIKIDKEMLABAFFPDCFGLLMBOKDDMBBCFBCIDOEPEMAPNHCHAILLDJCAMAGHADMFIINPKNGJKFMEACFEGILCEEEBPIGKLINLEMBEPACBCLPCLPOMPOIOAAJCFFJLCOGMJGLEFDLJCNFHGBKDIKIKHCLCIIPPCCBPIDHHOJLLANFJEIDNKAECFLPHOJAGLHCKALCFLCMHLANKMODEHHHKNOAIIJIDJJNLPKAHFGNMOFBNNBCKPMEIKOIBDEBDAJAGPGJMHCFLBOFDPOFFMAMBEIDICAAOPNJKEOHLBDDLMAFADOOIOJEILAHNGDEFKKOHFJNAFPAOLIJCOKIHEJNNKCOAIEFINFPAMBPGKKLFHAEBCHAHHPBGHACNKHNJLNPCDMIAFPKBCKBPPLCFOFAFKKJANHKNDFPIOHNAGNADOKNIDHFAKKOMGA?wmotion=W02",
       "date_create": "2026-12-17T00:00+09:00",
       "liberation_quest_clear": "",
-      "combat_power": 58209619,
+      "combat_power": 60464699,
       "stats": {
-        "전투력": "58209619",
-        "STR": "2347",
-        "DEX": "2416",
-        "INT": "40554",
-        "LUK": "4554",
-        "HP": "61313",
-        "공격력": "1638",
-        "마력": "4307",
-        "보스 몬스터 데미지": "336.00",
-        "방어율 무시": "97.00",
-        "크리티컬 확률": "134",
-        "크리티컬 데미지": "112.05",
-        "데미지": "83.00",
-        "최종 데미지": "162.66",
-        "버프 지속시간": "86",
+        "전투력": "60464699",
+        "STR": "2439",
+        "DEX": "2625",
+        "INT": "41700",
+        "LUK": "4667",
+        "HP": "66121",
+        "공격력": "1527",
+        "마력": "4151",
+        "보스 몬스터 데미지": "310.00",
+        "방어율 무시": "96.50",
+        "크리티컬 확률": "124",
+        "크리티컬 데미지": "104.05",
+        "데미지": "86.00",
+        "최종 데미지": "160.64",
+        "버프 지속시간": "90",
         "재사용 대기시간 감소 (초)": "2",
-        "아이템 드롭률": "103",
-        "메소 획득량": "149",
-        "아케인포스": "1470",
-        "어센틱포스": "420",
-        "스타포스": "291"
+        "아이템 드롭률": "59",
+        "메소 획득량": "128",
+        "아케인포스": "1460",
+        "어센틱포스": "400",
+        "스타포스": "294"
       },
       "beauty": {
         "hair": {
@@ -14199,7 +14273,7 @@
           "slot": "신발",
           "name": "도전자의 신발",
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIONF",
-          "starforce": 20,
+          "starforce": 21,
           "scroll_upgrade": 8,
           "potential_grade": "유니크",
           "potential": [
@@ -14231,8 +14305,8 @@
             "magic_power": 5
           },
           "total_option": {
-            "attack_power": 60,
-            "magic_power": 71
+            "attack_power": 75,
+            "magic_power": 86
           }
         },
         {
@@ -14240,7 +14314,7 @@
           "slot": "장갑",
           "name": "도전자의 장갑",
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPKJPPE",
-          "starforce": 20,
+          "starforce": 21,
           "scroll_upgrade": 8,
           "potential_grade": "유니크",
           "potential": [
@@ -14272,8 +14346,8 @@
             "magic_power": 5
           },
           "total_option": {
-            "attack_power": 60,
-            "magic_power": 109
+            "attack_power": 75,
+            "magic_power": 124
           }
         },
         {
@@ -14281,7 +14355,7 @@
           "slot": "망토",
           "name": "도전자의 망토",
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCIAMH",
-          "starforce": 20,
+          "starforce": 21,
           "scroll_upgrade": 8,
           "potential_grade": "유니크",
           "potential": [
@@ -14313,8 +14387,8 @@
             "magic_power": 2
           },
           "total_option": {
-            "attack_power": 62,
-            "magic_power": 68
+            "attack_power": 77,
+            "magic_power": 83
           }
         },
         {
@@ -14405,17 +14479,25 @@
         {
           "part": "반지",
           "slot": "반지1",
-          "name": "컨티뉴어스 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
+          "name": "이터널 플레임 링",
+          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
           "starforce": 0,
           "scroll_upgrade": 0,
-          "potential_grade": "",
-          "potential": [],
-          "additional_grade": "",
-          "additional": [],
+          "potential_grade": "레전드리",
+          "potential": [
+            "메소 획득량 +20%",
+            "최대 MP +9%",
+            "DEX +9%"
+          ],
+          "additional_grade": "레어",
+          "additional": [
+            "마력 +10",
+            "점프력 +4",
+            "최대 MP +60"
+          ],
           "soul_name": "",
           "soul_option": "",
-          "special_ring_level": 4,
+          "special_ring_level": 0,
           "add_option": {
             "str": 0,
             "dex": 0,
@@ -14429,12 +14511,12 @@
             "damage": 0
           },
           "base_option": {
-            "attack_power": 4,
-            "magic_power": 4
+            "attack_power": 25,
+            "magic_power": 25
           },
           "total_option": {
-            "attack_power": 4,
-            "magic_power": 4
+            "attack_power": 25,
+            "magic_power": 25
           }
         },
         {
@@ -14775,8 +14857,8 @@
           "additional_grade": "에픽",
           "additional": [
             "INT +4%",
-            "INT +10",
-            "LUK +2%"
+            "올스탯 +3",
+            "INT +2%"
           ],
           "soul_name": "",
           "soul_option": "",
@@ -14913,41 +14995,6 @@
           "total_option": {
             "attack_power": 0,
             "magic_power": 0
-          }
-        },
-        {
-          "part": "반지",
-          "slot": "예비 특수 반지",
-          "name": "챌린저스 리스트레인트 링",
-          "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEKF",
-          "starforce": 0,
-          "scroll_upgrade": 0,
-          "potential_grade": "",
-          "potential": [],
-          "additional_grade": "",
-          "additional": [],
-          "soul_name": "",
-          "soul_option": "",
-          "special_ring_level": 4,
-          "add_option": {
-            "str": 0,
-            "dex": 0,
-            "int": 0,
-            "luk": 0,
-            "max_hp": 0,
-            "attack_power": 0,
-            "magic_power": 0,
-            "all_stat": 0,
-            "boss_damage": 0,
-            "damage": 0
-          },
-          "base_option": {
-            "attack_power": 4,
-            "magic_power": 4
-          },
-          "total_option": {
-            "attack_power": 4,
-            "magic_power": 4
           }
         }
       ],
@@ -15168,7 +15215,7 @@
             "slot": "신발",
             "name": "도전자의 신발",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIONF",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -15200,8 +15247,8 @@
               "magic_power": 5
             },
             "total_option": {
-              "attack_power": 60,
-              "magic_power": 71
+              "attack_power": 75,
+              "magic_power": 86
             }
           },
           {
@@ -15209,7 +15256,7 @@
             "slot": "장갑",
             "name": "도전자의 장갑",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPKJPPE",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -15241,8 +15288,8 @@
               "magic_power": 5
             },
             "total_option": {
-              "attack_power": 60,
-              "magic_power": 109
+              "attack_power": 75,
+              "magic_power": 124
             }
           },
           {
@@ -15250,7 +15297,7 @@
             "slot": "망토",
             "name": "도전자의 망토",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCIAMH",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -15282,8 +15329,8 @@
               "magic_power": 2
             },
             "total_option": {
-              "attack_power": 62,
-              "magic_power": 68
+              "attack_power": 77,
+              "magic_power": 83
             }
           },
           {
@@ -15369,41 +15416,6 @@
             "total_option": {
               "attack_power": 228,
               "magic_power": 567
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지1",
-            "name": "컨티뉴어스 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "",
-            "potential": [],
-            "additional_grade": "",
-            "additional": [],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 4,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 4,
-              "magic_power": 4
-            },
-            "total_option": {
-              "attack_power": 4,
-              "magic_power": 4
             }
           },
           {
@@ -15584,8 +15596,8 @@
             "additional_grade": "에픽",
             "additional": [
               "INT +4%",
-              "INT +10",
-              "LUK +2%"
+              "올스탯 +3",
+              "INT +2%"
             ],
             "soul_name": "",
             "soul_option": "",
@@ -15690,10 +15702,53 @@
             }
           },
           {
+            "part": "귀고리",
+            "slot": "귀고리",
+            "name": "데아 시두스 이어링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJFKA",
+            "starforce": 18,
+            "scroll_upgrade": 7,
+            "potential_grade": "유니크",
+            "potential": [
+              "올스탯 +6%",
+              "최대 MP +6%",
+              "INT +6%"
+            ],
+            "additional_grade": "에픽",
+            "additional": [
+              "마력 +11",
+              "INT +2%",
+              "LUK +10"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 20,
+              "int": 62,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 4,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 2,
+              "magic_power": 2
+            },
+            "total_option": {
+              "attack_power": 51,
+              "magic_power": 27
+            }
+          },
+          {
             "part": "반지",
-            "slot": "예비 특수 반지",
-            "name": "챌린저스 리스트레인트 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEKF",
+            "slot": "반지1",
+            "name": "컨티뉴어스 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
             "starforce": 0,
             "scroll_upgrade": 0,
             "potential_grade": "",
@@ -15722,49 +15777,6 @@
             "total_option": {
               "attack_power": 4,
               "magic_power": 4
-            }
-          },
-          {
-            "part": "귀고리",
-            "slot": "귀고리",
-            "name": "데아 시두스 이어링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJFKA",
-            "starforce": 18,
-            "scroll_upgrade": 7,
-            "potential_grade": "유니크",
-            "potential": [
-              "올스탯 +6%",
-              "최대 MP +6%",
-              "INT +6%"
-            ],
-            "additional_grade": "에픽",
-            "additional": [
-              "INT +14",
-              "STR +10",
-              "마력 +10"
-            ],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 0,
-              "dex": 20,
-              "int": 62,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 4,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 2,
-              "magic_power": 2
-            },
-            "total_option": {
-              "attack_power": 51,
-              "magic_power": 27
             }
           },
           {
@@ -15813,21 +15825,21 @@
           {
             "part": "반지",
             "slot": "반지3",
-            "name": "이터널 플레임 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "유니크",
+            "name": "실버블라썸 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIGKI",
+            "starforce": 10,
+            "scroll_upgrade": 2,
+            "potential_grade": "에픽",
             "potential": [
-              "올스탯 +6%",
               "INT +6%",
-              "HP 회복 아이템 및 회복 스킬 효율 +30%"
+              "INT +3%",
+              "DEX +12"
             ],
             "additional_grade": "레어",
             "additional": [
               "마력 +10",
-              "점프력 +4",
-              "최대 MP +60"
+              "STR +6",
+              "방어력 +55"
             ],
             "soul_name": "",
             "soul_option": "",
@@ -15845,12 +15857,12 @@
               "damage": 0
             },
             "base_option": {
-              "attack_power": 25,
-              "magic_power": 25
+              "attack_power": 2,
+              "magic_power": 2
             },
             "total_option": {
-              "attack_power": 25,
-              "magic_power": 25
+              "attack_power": 6,
+              "magic_power": 7
             }
           },
           {
@@ -15973,6 +15985,41 @@
               "attack_power": 34,
               "magic_power": 34
             }
+          },
+          {
+            "part": "반지",
+            "slot": "예비 특수 반지",
+            "name": "챌린저스 리스트레인트 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEKF",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "",
+            "potential": [],
+            "additional_grade": "",
+            "additional": [],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 4,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            },
+            "total_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            }
           }
         ],
         "2": [
@@ -16017,6 +16064,49 @@
             "total_option": {
               "attack_power": 0,
               "magic_power": 0
+            }
+          },
+          {
+            "part": "반지",
+            "slot": "반지1",
+            "name": "이터널 플레임 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "레전드리",
+            "potential": [
+              "메소 획득량 +20%",
+              "최대 MP +9%",
+              "DEX +9%"
+            ],
+            "additional_grade": "레어",
+            "additional": [
+              "마력 +10",
+              "점프력 +4",
+              "최대 MP +60"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 25,
+              "magic_power": 25
+            },
+            "total_option": {
+              "attack_power": 25,
+              "magic_power": 25
             }
           },
           {
@@ -16428,7 +16518,7 @@
             "slot": "신발",
             "name": "도전자의 신발",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIONF",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -16460,8 +16550,8 @@
               "magic_power": 5
             },
             "total_option": {
-              "attack_power": 60,
-              "magic_power": 71
+              "attack_power": 75,
+              "magic_power": 86
             }
           },
           {
@@ -16469,7 +16559,7 @@
             "slot": "장갑",
             "name": "도전자의 장갑",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPKJPPE",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -16501,8 +16591,8 @@
               "magic_power": 5
             },
             "total_option": {
-              "attack_power": 60,
-              "magic_power": 109
+              "attack_power": 75,
+              "magic_power": 124
             }
           },
           {
@@ -16510,7 +16600,7 @@
             "slot": "망토",
             "name": "도전자의 망토",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCIAMH",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -16542,8 +16632,8 @@
               "magic_power": 2
             },
             "total_option": {
-              "attack_power": 62,
-              "magic_power": 68
+              "attack_power": 77,
+              "magic_power": 83
             }
           },
           {
@@ -16629,41 +16719,6 @@
             "total_option": {
               "attack_power": 228,
               "magic_power": 567
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지1",
-            "name": "컨티뉴어스 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "",
-            "potential": [],
-            "additional_grade": "",
-            "additional": [],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 4,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 4,
-              "magic_power": 4
-            },
-            "total_option": {
-              "attack_power": 4,
-              "magic_power": 4
             }
           },
           {
@@ -16844,8 +16899,8 @@
             "additional_grade": "에픽",
             "additional": [
               "INT +4%",
-              "INT +10",
-              "LUK +2%"
+              "올스탯 +3",
+              "INT +2%"
             ],
             "soul_name": "",
             "soul_option": "",
@@ -16947,41 +17002,6 @@
             "total_option": {
               "attack_power": 5,
               "magic_power": 5
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "예비 특수 반지",
-            "name": "챌린저스 리스트레인트 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEKF",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "",
-            "potential": [],
-            "additional_grade": "",
-            "additional": [],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 4,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 4,
-              "magic_power": 4
-            },
-            "total_option": {
-              "attack_power": 4,
-              "magic_power": 4
             }
           }
         ],
@@ -17200,7 +17220,7 @@
             "slot": "신발",
             "name": "도전자의 신발",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPFIONF",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -17232,8 +17252,8 @@
               "magic_power": 5
             },
             "total_option": {
-              "attack_power": 60,
-              "magic_power": 71
+              "attack_power": 75,
+              "magic_power": 86
             }
           },
           {
@@ -17241,7 +17261,7 @@
             "slot": "장갑",
             "name": "도전자의 장갑",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPKJPPE",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -17273,8 +17293,8 @@
               "magic_power": 5
             },
             "total_option": {
-              "attack_power": 60,
-              "magic_power": 109
+              "attack_power": 75,
+              "magic_power": 124
             }
           },
           {
@@ -17282,7 +17302,7 @@
             "slot": "망토",
             "name": "도전자의 망토",
             "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEOCIAMH",
-            "starforce": 20,
+            "starforce": 21,
             "scroll_upgrade": 8,
             "potential_grade": "유니크",
             "potential": [
@@ -17314,8 +17334,8 @@
               "magic_power": 2
             },
             "total_option": {
-              "attack_power": 62,
-              "magic_power": 68
+              "attack_power": 77,
+              "magic_power": 83
             }
           },
           {
@@ -17401,41 +17421,6 @@
             "total_option": {
               "attack_power": 228,
               "magic_power": 567
-            }
-          },
-          {
-            "part": "반지",
-            "slot": "반지1",
-            "name": "컨티뉴어스 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "",
-            "potential": [],
-            "additional_grade": "",
-            "additional": [],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 4,
-            "add_option": {
-              "str": 0,
-              "dex": 0,
-              "int": 0,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 0,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 4,
-              "magic_power": 4
-            },
-            "total_option": {
-              "attack_power": 4,
-              "magic_power": 4
             }
           },
           {
@@ -17616,8 +17601,8 @@
             "additional_grade": "에픽",
             "additional": [
               "INT +4%",
-              "INT +10",
-              "LUK +2%"
+              "올스탯 +3",
+              "INT +2%"
             ],
             "soul_name": "",
             "soul_option": "",
@@ -17722,10 +17707,53 @@
             }
           },
           {
+            "part": "귀고리",
+            "slot": "귀고리",
+            "name": "데아 시두스 이어링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJFKA",
+            "starforce": 18,
+            "scroll_upgrade": 7,
+            "potential_grade": "유니크",
+            "potential": [
+              "올스탯 +6%",
+              "최대 MP +6%",
+              "INT +6%"
+            ],
+            "additional_grade": "에픽",
+            "additional": [
+              "마력 +11",
+              "INT +2%",
+              "LUK +10"
+            ],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 0,
+            "add_option": {
+              "str": 0,
+              "dex": 20,
+              "int": 62,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 4,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 2,
+              "magic_power": 2
+            },
+            "total_option": {
+              "attack_power": 51,
+              "magic_power": 27
+            }
+          },
+          {
             "part": "반지",
-            "slot": "예비 특수 반지",
-            "name": "챌린저스 리스트레인트 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEKF",
+            "slot": "반지1",
+            "name": "컨티뉴어스 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEMI",
             "starforce": 0,
             "scroll_upgrade": 0,
             "potential_grade": "",
@@ -17754,49 +17782,6 @@
             "total_option": {
               "attack_power": 4,
               "magic_power": 4
-            }
-          },
-          {
-            "part": "귀고리",
-            "slot": "귀고리",
-            "name": "데아 시두스 이어링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEPBJFKA",
-            "starforce": 18,
-            "scroll_upgrade": 7,
-            "potential_grade": "유니크",
-            "potential": [
-              "올스탯 +6%",
-              "최대 MP +6%",
-              "INT +6%"
-            ],
-            "additional_grade": "에픽",
-            "additional": [
-              "INT +14",
-              "STR +10",
-              "마력 +10"
-            ],
-            "soul_name": "",
-            "soul_option": "",
-            "special_ring_level": 0,
-            "add_option": {
-              "str": 0,
-              "dex": 20,
-              "int": 62,
-              "luk": 0,
-              "max_hp": 0,
-              "attack_power": 0,
-              "magic_power": 0,
-              "all_stat": 4,
-              "boss_damage": 0,
-              "damage": 0
-            },
-            "base_option": {
-              "attack_power": 2,
-              "magic_power": 2
-            },
-            "total_option": {
-              "attack_power": 51,
-              "magic_power": 27
             }
           },
           {
@@ -17845,21 +17830,21 @@
           {
             "part": "반지",
             "slot": "반지3",
-            "name": "이터널 플레임 링",
-            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODPEMF",
-            "starforce": 0,
-            "scroll_upgrade": 0,
-            "potential_grade": "유니크",
+            "name": "실버블라썸 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIGKI",
+            "starforce": 10,
+            "scroll_upgrade": 2,
+            "potential_grade": "에픽",
             "potential": [
-              "올스탯 +6%",
               "INT +6%",
-              "HP 회복 아이템 및 회복 스킬 효율 +30%"
+              "INT +3%",
+              "DEX +12"
             ],
             "additional_grade": "레어",
             "additional": [
               "마력 +10",
-              "점프력 +4",
-              "최대 MP +60"
+              "STR +6",
+              "방어력 +55"
             ],
             "soul_name": "",
             "soul_option": "",
@@ -17877,12 +17862,12 @@
               "damage": 0
             },
             "base_option": {
-              "attack_power": 25,
-              "magic_power": 25
+              "attack_power": 2,
+              "magic_power": 2
             },
             "total_option": {
-              "attack_power": 25,
-              "magic_power": 25
+              "attack_power": 6,
+              "magic_power": 7
             }
           },
           {
@@ -18005,6 +17990,41 @@
               "attack_power": 34,
               "magic_power": 34
             }
+          },
+          {
+            "part": "반지",
+            "slot": "예비 특수 반지",
+            "name": "챌린저스 리스트레인트 링",
+            "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEODIEKF",
+            "starforce": 0,
+            "scroll_upgrade": 0,
+            "potential_grade": "",
+            "potential": [],
+            "additional_grade": "",
+            "additional": [],
+            "soul_name": "",
+            "soul_option": "",
+            "special_ring_level": 4,
+            "add_option": {
+              "str": 0,
+              "dex": 0,
+              "int": 0,
+              "luk": 0,
+              "max_hp": 0,
+              "attack_power": 0,
+              "magic_power": 0,
+              "all_stat": 0,
+              "boss_damage": 0,
+              "damage": 0
+            },
+            "base_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            },
+            "total_option": {
+              "attack_power": 4,
+              "magic_power": 4
+            }
           }
         ]
       },
@@ -18022,51 +18042,51 @@
         {
           "name": "아케인심볼 : 츄츄 아일랜드",
           "kind": "ARC",
-          "level": 19,
+          "level": 20,
           "max_level": 20,
-          "force": 210,
-          "growth_count": 168,
-          "require_growth_count": 372,
+          "force": 220,
+          "growth_count": 0,
+          "require_growth_count": 411,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOD"
         },
         {
           "name": "아케인심볼 : 레헬른",
           "kind": "ARC",
-          "level": 19,
+          "level": 20,
           "max_level": 20,
-          "force": 210,
-          "growth_count": 218,
-          "require_growth_count": 372,
+          "force": 220,
+          "growth_count": 0,
+          "require_growth_count": 411,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOC"
         },
         {
           "name": "아케인심볼 : 아르카나",
           "kind": "ARC",
-          "level": 19,
+          "level": 20,
           "max_level": 20,
-          "force": 210,
-          "growth_count": 112,
-          "require_growth_count": 372,
+          "force": 220,
+          "growth_count": 0,
+          "require_growth_count": 411,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOF"
         },
         {
           "name": "아케인심볼 : 모라스",
           "kind": "ARC",
-          "level": 19,
+          "level": 20,
           "max_level": 20,
-          "force": 210,
-          "growth_count": 178,
-          "require_growth_count": 372,
+          "force": 220,
+          "growth_count": 0,
+          "require_growth_count": 411,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOE"
         },
         {
           "name": "아케인심볼 : 에스페라",
           "kind": "ARC",
-          "level": 19,
+          "level": 20,
           "max_level": 20,
-          "force": 210,
-          "growth_count": 180,
-          "require_growth_count": 372,
+          "force": 220,
+          "growth_count": 0,
+          "require_growth_count": 411,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDJHOH"
         },
         {
@@ -18075,7 +18095,7 @@
           "level": 6,
           "max_level": 11,
           "force": 60,
-          "growth_count": 294,
+          "growth_count": 330,
           "require_growth_count": 444,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOB"
         },
@@ -18085,7 +18105,7 @@
           "level": 6,
           "max_level": 11,
           "force": 60,
-          "growth_count": 160,
+          "growth_count": 196,
           "require_growth_count": 444,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOA"
         },
@@ -18095,18 +18115,18 @@
           "level": 6,
           "max_level": 11,
           "force": 60,
-          "growth_count": 126,
+          "growth_count": 162,
           "require_growth_count": 444,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOD"
         },
         {
           "name": "어센틱심볼 : 도원경",
           "kind": "AUT",
-          "level": 5,
+          "level": 6,
           "max_level": 11,
-          "force": 50,
-          "growth_count": 383,
-          "require_growth_count": 325,
+          "force": 60,
+          "growth_count": 94,
+          "require_growth_count": 444,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOC"
         },
         {
@@ -18115,7 +18135,7 @@
           "level": 5,
           "max_level": 11,
           "force": 50,
-          "growth_count": 126,
+          "growth_count": 147,
           "require_growth_count": 325,
           "icon": "https://open.api.nexon.com/static/maplestory/item/icon/KEIDIHOF"
         }
@@ -18148,7 +18168,7 @@
           },
           {
             "name": "임프린트 VI/이딕트 : 펠 스톰 VI",
-            "level": 9,
+            "level": 12,
             "type": "마스터리 코어",
             "linked": [
               "임프린트 VI",
@@ -18175,7 +18195,7 @@
           },
           {
             "name": "임펠 VI/팩트 매니페스트",
-            "level": 8,
+            "level": 9,
             "type": "마스터리 코어",
             "linked": [
               "임펠 VI",
